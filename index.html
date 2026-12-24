@@ -1,21 +1,27 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" data-theme="portugal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cinco palavras</title>
-  <meta name="theme-color" content="#1f459c">
+  <meta name="theme-color" content="#04613a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Cinco palavras">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Przed narysowaniem strony, żeby nie mignął domyślny motyw.
+    try {
+      if (localStorage.getItem('cinco-palavras-motyw') === 'azulejos') delete document.documentElement.dataset.theme;
+    } catch (_) {}
+  </script>
 </head>
 <body>
   <header class="top">
     <div class="top-inner">
-      <h1><span lang="pt-PT">Cinco palavras</span></h1>
+      <h1><button type="button" id="home" title="Strona powitalna"><span lang="pt-PT">Cinco palavras</span></button></h1>
       <nav aria-label="Widoki">
         <button type="button" data-view="today">Słówka</button>
         <button type="button" data-view="review">Powtórki<span id="due"></span></button>
@@ -23,6 +29,7 @@
         <button type="button" data-view="phonetics">Fonetyka</button>
         <button type="button" data-view="history">Historia</button>
       </nav>
+      <button type="button" class="theme" id="theme"><i aria-hidden="true"></i><span></span></button>
     </div>
   </header>
   <div class="tiles" aria-hidden="true"></div>

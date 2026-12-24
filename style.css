@@ -8,8 +8,31 @@
   --wash: #e3ebf8;
   --line: #c9d5ea;
   --yellow: #f2b632;
+  --accent: var(--cobalt); /* panel motta i wybrany kafelek */
+  --action: var(--yellow);
+  --action-hover: #ffc94f;
+  --action-ink: var(--ink);
   --display: "Sitka Display", "Sitka", Constantia, Georgia, serif;
   --body: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Motyw w barwach flagi Portugalii: zielony, czerwony i złoto sfery armilarnej */
+:root[data-theme="portugal"] {
+  --paper: #f5faf6;
+  --ink: #14271c;
+  --muted: #4d6355;
+  --cobalt: #04613a;
+  --cobalt-deep: #03472a;
+  --wash: #e2f1e7;
+  --line: #c2dccb;
+  --yellow: #f7c600;
+  --accent: #b8141f;
+  --action: #b8141f;
+  --action-hover: #960f18;
+  --action-ink: #ffffff;
+}
+[data-theme="portugal"] .tiles {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg fill='none' stroke='%2304613a' stroke-width='2'%3E%3Cpath d='M0 0h40v40H0z' stroke='%23c2dccb' stroke-width='1'/%3E%3Cpath d='M0 13A13 13 0 0 0 13 0M27 0a13 13 0 0 0 13 13M40 27a13 13 0 0 0-13 13M13 40A13 13 0 0 0 0 27'/%3E%3C/g%3E%3Cpath d='M20 7q3 10 13 13-10 3-13 13-3-10-13-13 10-3 13-13z' fill='%23b8141f'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23f7c600'/%3E%3C/svg%3E");
 }
 
 /* !important, bo skrót `font` w regułach poniżej zeruje font-variant */
@@ -49,6 +72,12 @@ h1, h2, h3, p { margin: 0; }
 .top nav button:hover { background: var(--cobalt-deep); }
 .top nav button[aria-current="page"] { background: #fff; color: var(--cobalt-deep); font-weight: 600; }
 
+/* Przełącznik motywu pokazuje barwy, na które zmieni */
+.theme { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .75rem; border: 1px solid #ffffff99; border-radius: 4px; background: transparent; font-size: .9375rem; }
+.theme:hover { background: var(--cobalt-deep); }
+.theme i { width: 1.5rem; height: 1rem; border: 1px solid #fff; background: linear-gradient(90deg, #04613a 40%, #b8141f 40%); }
+[data-theme="portugal"] .theme i { background: linear-gradient(90deg, #1f459c 50%, #fff 50%); }
+
 /* Pas płytek azulejo */
 .tiles {
   height: 40px;
@@ -67,6 +96,24 @@ main h2 { font: 600 2rem/1.2 var(--display); text-wrap: balance; }
   background: #fff8e6;
   max-width: 75ch;
 }
+
+/* Strona powitalna */
+.top h1 button { padding: 0; border: 0; background: transparent; }
+.greeting h2 { font-size: clamp(2.1rem, 6vw, 3.25rem); color: var(--cobalt-deep); }
+.greeting .say { margin-top: 1rem; }
+.motto { margin-top: 2rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 4px; outline: 1px solid #fff; outline-offset: -9px; background: var(--accent); color: #fff; }
+.motto blockquote { margin: 0; font: 600 clamp(1.7rem, 5vw, 2.75rem)/1.15 var(--display); text-wrap: balance; }
+.motto-pl { margin-top: .5rem; color: #ffd57a; font-size: 1.1875rem; }
+.motto p:last-child { margin-top: 1.5rem; font-size: 1.25rem; }
+.motto + .actions { margin-top: 1.5rem; }
+.tabs-title { margin-top: 3rem; font: 600 1.5rem/1.3 var(--display); }
+.tabs-list { margin: 1rem 0 2rem; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+.tabs-list li { border-bottom: 1px solid var(--line); }
+.tabs-list button { display: grid; grid-template-columns: 11rem 1fr; gap: .35rem 1.5rem; align-items: baseline; width: 100%; padding: 1rem .5rem; border: 0; background: transparent; text-align: left; }
+.tabs-list button:hover { background: var(--wash); }
+.tabs-list small { display: block; font-size: .9375rem; color: var(--muted); }
+.tabs-list b { display: block; font: 600 1.3rem/1.3 var(--display); color: var(--cobalt); }
+.tabs-list span { max-width: 65ch; }
 
 /* Losowanie */
 .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; padding: 0; border: 0; }
@@ -91,11 +138,11 @@ main h2 { font: 600 2rem/1.2 var(--display); text-wrap: balance; }
   padding: .8rem 1.75rem;
   border: 0;
   border-radius: 4px;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--action);
+  color: var(--action-ink);
   font-weight: 600;
 }
-.primary:hover { background: #ffc94f; }
+.primary:hover { background: var(--action-hover); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
 .secondary {
   padding: .7rem 1.25rem;
@@ -143,7 +190,7 @@ main h2 { font: 600 2rem/1.2 var(--display); text-wrap: balance; }
   text-align: center;
 }
 .azulejos button:hover { --glaze: var(--wash); }
-.azulejos button[aria-current="true"] { --glaze: var(--cobalt); --paint: #fff; color: #fff; }
+.azulejos button[aria-current="true"] { --glaze: var(--accent); --paint: #fff; color: #fff; }
 .azulejos button:focus-visible { z-index: 1; }
 
 /* Hasło */
@@ -278,13 +325,15 @@ main h2:focus { outline: none; }
 /* Ekran dotykowy */
 @media (hover: none) and (pointer: coarse) {
   .keys { display: none; }
-  .say, .top nav button { min-height: 2.75rem; }
+  .say, .theme, .top nav button { min-height: 2.75rem; }
   .say.icon { min-width: 2.75rem; justify-content: center; }
 }
 
 @media (max-width: 46rem) {
-  .top nav { gap: .15rem; margin-inline: -.5rem; }
+  .theme { order: 1; }
+  .top nav { order: 2; gap: .15rem; margin-inline: -.5rem; }
   .top nav button { padding-inline: .5rem; font-size: .9375rem; }
+  .tabs-list button { grid-template-columns: 1fr; }
   .grammar { padding: 1.25rem; }
   .contents { columns: 1; }
   .table { font-size: .9375rem; }

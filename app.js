@@ -304,7 +304,7 @@
 
   // ---------- Widoki ----------
   let state = load();
-  let view = 'today';
+  let view = 'home';
   let selected = 0;
   let choosing = false; // ponowny wybór poziomu mimo dzisiejszego losowania
   let shownDate = dateKey();
@@ -781,15 +781,60 @@
     if (e.key === '1' || e.key === '2') { e.preventDefault(); grade(e.key === '2'); }
   });
 
+  // ---------- Strona powitalna ----------
+  const GREETING = 'Olá! Vamos aprender português?';
+  const TABS = [
+    ['today', 'Słówka', 'cinco por dia', 'Pięć kafelków, pięć nowych słów. Wybierz poziom, odsłoń je i posłuchaj, jak brzmią w prawdziwych zdaniach.'],
+    ['review', 'Powtórki', 'outra vez!', 'Tu słowa zostają w głowie. Znane wracają coraz rzadziej, a oporne codziennie, aż się poddadzą.'],
+    ['grammar', 'Gramatyka', 'sou ou estou?', 'Od pierwszego „jestem” po czas przeszły. Przeczytaj krótkie wyjaśnienie albo zejdź głębiej, aż po wyjątki i historię języka.'],
+    ['phonetics', 'Fonetyka', 'pão, não, coração', 'Szumiące „s”, znikające „e” i nosowe „ão”. Poznaj każdy dźwięk, posłuchaj go i powtórz na głos.'],
+    ['history', 'Historia', 'até agora', 'Zobacz, ile już za Tobą. Znajdź dowolne poznane słowo i zabierz postępy na inne urządzenie.']
+  ];
+
+  function homeView() {
+    return [
+      h('div', { class: 'greeting' },
+        h('h2', { lang: 'pt-PT' }, GREETING),
+        h('p', { class: 'lead' }, 'Cześć! Uczymy się portugalskiego?'),
+        sayButton(GREETING, 'Posłuchaj')),
+      h('section', { class: 'motto' },
+        h('blockquote', { lang: 'la' }, 'Repetitio est mater studiorum'),
+        h('p', { class: 'motto-pl' }, 'Powtarzanie jest matką nauki'),
+        h('p', {}, 'Dziś powtarzasz. Jutro pamiętasz. Z czasem mówisz biegle.')),
+      h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'primary', onclick: () => goTo('today') },
+          todaysDraw() ? 'Zobacz dzisiejsze słowa' : 'Wylosuj słowa na dziś')),
+      h('h3', { class: 'tabs-title' }, 'Co znajdziesz w zakładkach'),
+      h('ul', { class: 'tabs-list' }, TABS.map(([id, name, phrase, text]) => h('li', {},
+        h('button', { type: 'button', onclick: () => goTo(id) },
+          h('span', {}, h('b', {}, name), h('small', { lang: 'pt-PT' }, phrase)), h('span', {}, text)))))
+    ];
+  }
+
+  function goTo(next) {
+    if (view === 'grammar') topic = -1; // ponowne kliknięcie zakładki wraca do listy
+    view = next;
+    choosing = false;
+    if (session && !session.queue.length) session = null; // przerwaną sesję można dokończyć
+    render();
+    window.scrollTo(0, 0);
+    // Przycisk ze strony powitalnej już nie istnieje, więc fokus przechodzi na zakładkę.
+    if (document.activeElement === document.body && view !== 'home') {
+      document.querySelector(`.top nav [data-view="${view}"]`).focus({ preventScroll: true });
+    }
+  }
+
   function render() {
     shownDate = dateKey();
     const today = todaysDraw();
-    const content = view === 'history' ? historyView()
+    const content = view === 'home' ? homeView()
+      : view === 'history' ? historyView()
       : view === 'review' ? reviewView()
       : view === 'grammar' ? grammarView()
       : view === 'phonetics' ? phoneticsView()
       : today && !choosing ? wordsView(today) : drawView();
-    main.replaceChildren(...[...notices(), ...content].filter(Boolean));
+    // Na stronie powitalnej komunikaty są na końcu, żeby zaczynała się od przywitania.
+    main.replaceChildren(...(view === 'home' ? [...content, ...notices()] : [...notices(), ...content]).filter(Boolean));
     const waiting = reviewPlan().due.length;
     document.getElementById('due').textContent = waiting ? ` (${waiting})` : '';
     document.querySelectorAll('.top nav button').forEach(b => {
@@ -798,13 +843,27 @@
     });
   }
 
-  document.querySelectorAll('.top nav button').forEach(b => b.addEventListener('click', () => {
-    if (view === 'grammar') topic = -1; // ponowne kliknięcie zakładki wraca do listy
-    view = b.dataset.view;
-    choosing = false;
-    if (session && !session.queue.length) session = null; // przerwaną sesję można dokończyć
-    render();
-  }));
+  document.querySelectorAll('.top nav button').forEach(b => b.addEventListener('click', () => goTo(b.dataset.view)));
+  document.getElementById('home').addEventListener('click', () => goTo('home'));
+
+  // Motyw jest ustawieniem urządzenia, więc nie trafia do pliku z postępami.
+  const root = document.documentElement;
+  const themeButton = document.getElementById('theme');
+  function showTheme() {
+    const portugal = root.dataset.theme === 'portugal';
+    const other = portugal ? 'Azulejos' : 'Portugalia';
+    themeButton.querySelector('span').textContent = other;
+    themeButton.title = `Zmień wygląd na: ${other}`;
+    themeButton.setAttribute('aria-label', themeButton.title);
+    document.querySelector('meta[name="theme-color"]').content = portugal ? '#04613a' : '#1f459c';
+  }
+  themeButton.addEventListener('click', () => {
+    if (root.dataset.theme === 'portugal') delete root.dataset.theme;
+    else root.dataset.theme = 'portugal';
+    try { localStorage.setItem(STORE_KEY + '-motyw', root.dataset.theme || 'azulejos'); } catch (_) { /* motyw zadziała do zamknięcia strony */ }
+    showTheme();
+  });
+  showTheme();
 
   // Strona otwarta przez noc: po powrocie pokaż nowy dzień.
   const checkDay = () => {
