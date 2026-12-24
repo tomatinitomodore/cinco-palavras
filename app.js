@@ -358,7 +358,7 @@
   }
 
   // Kafelek azulejo: narożne ćwiartki rozet łączą się z sąsiednimi kafelkami w większy wzór.
-  function tileArt(center = '') {
+  function tileArt() {
     const corner = `
       <path class="line" d="M60 0A60 60 0 0 1 0 60" stroke-width="4"/>
       <path class="line" d="M68 0A68 68 0 0 1 0 68" stroke-width="1.5"/>
@@ -370,10 +370,9 @@
     const corners = [0, 90, 180, 270].map(a =>
       `<g transform="rotate(${a} 100 100)">${corner}${a % 180 ? '' : edge}</g>`).join('');
     const art = document.createElement('template');
-    art.innerHTML = `<svg class="art" viewBox="0 0 200 200" aria-hidden="true">${corners}${center}</svg>`;
+    art.innerHTML = `<svg class="art" viewBox="0 0 200 200" aria-hidden="true">${corners}</svg>`;
     return art.content.firstChild;
   }
-  const STAR = '<path class="fill" d="M100 56Q106 94 144 100Q106 106 100 144Q94 106 56 100Q94 94 100 56Z"/><circle class="dot" cx="100" cy="100" r="9"/>';
 
   function wordsView(today) {
     const list = today.words.map(w => words.get(w)).filter(Boolean);
@@ -391,8 +390,7 @@
       h('p', { class: 'lead' }, longDate(today.date)),
       h('div', { class: 'actions' },
         h('button', { type: 'button', class: 'secondary change', onclick: () => setChoosing(true) }, 'Zmień poziom')),
-      h('ol', { class: 'azulejos' }, buttons.map(b => h('li', {}, b)),
-        h('li', { class: 'filler', 'aria-hidden': 'true' }, tileArt(STAR))),
+      h('ol', { class: 'azulejos' }, buttons.map(b => h('li', {}, b))),
       panel
     ];
   }
@@ -489,7 +487,7 @@
   function historyView() {
     if (!state.draws.length) {
       return [h('h2', {}, 'Historia'),
-        h('p', { class: 'lead' }, 'Tu pojawią się wylosowane słowa. Zacznij od losowania w widoku „Dzisiaj”.'),
+        h('p', { class: 'lead' }, 'Tu pojawią się wylosowane słowa. Zacznij od losowania w zakładce „Słówka”.'),
         transferView()];
     }
     const results = h('div', {});
@@ -520,6 +518,149 @@
         h('input', { type: 'search', oninput: e => show(e.target.value) })),
       results,
       transferView()
+    ];
+  }
+
+  // ---------- Gramatyka ----------
+  const GRAMMAR = { A1: window.GRAMMAR_A1 }; // każdy poziom to osobna zakładka
+  const DETAILS = { A1: window.GRAMMAR_A1_DETAILS }; // omówienia szczegółowe według id tematu
+  let grammarLevel = 'A1';
+  let topic = -1; // -1: lista tematów
+
+  // Fragmenty między gwiazdkami są po portugalsku.
+  const inline = text => text.split('*').map((part, i) => i % 2 ? h('i', { lang: 'pt-PT' }, part) : part);
+
+  function grammarBlock(b) {
+    if (typeof b === 'string') return h('p', {}, inline(b));
+    if (b.part) return h('h3', { class: 'part' }, b.part);
+    if (b.h) return h('h3', {}, b.h);
+    if (b.tip) return h('p', { class: 'tip' }, inline(b.tip));
+    if (b.ex) {
+      return h('ul', { class: 'examples' }, b.ex.map(([pt, pl]) => h('li', {},
+        h('div', {}, h('p', { lang: 'pt-PT' }, pt), h('p', { class: 'pl' }, pl)), sayButton(pt))));
+    }
+    const { head, rows, pl = [] } = b.table;
+    return h('div', { class: 'table' }, h('table', {},
+      head.some(Boolean) && h('thead', {}, h('tr', {}, head.map(c => c ? h('th', { scope: 'col' }, inline(c)) : h('td', {})))),
+      h('tbody', {}, rows.map(r => h('tr', {}, r.map((c, i) =>
+        h(i ? 'td' : 'th', { scope: i ? null : 'row', lang: pl.includes(i) ? null : 'pt-PT' }, c)))))));
+  }
+
+  function jump(target) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView();
+  }
+
+  const contents = headings => h('ul', { class: 'contents', 'aria-label': 'Spis treści' }, headings.map(x =>
+    h('li', {}, h('button', { type: 'button', onclick: () => jump(x) }, x.textContent))));
+
+  function openTopic(index) {
+    const previous = topic;
+    topic = index;
+    render();
+    if (index < 0) {
+      main.querySelectorAll('.topics button')[previous].focus();
+      return;
+    }
+    window.scrollTo(0, 0);
+    const title = main.querySelector('h2');
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+  }
+
+  function openLevel(level) {
+    grammarLevel = level;
+    topic = -1;
+    render();
+    main.querySelector('.level-tabs [aria-current]').focus();
+  }
+
+  function grammarView() {
+    const topics = GRAMMAR[grammarLevel];
+    if (topic < 0) {
+      return [
+        h('h2', {}, 'Gramatyka'),
+        h('nav', { class: 'level-tabs', 'aria-label': 'Poziom' }, Object.keys(GRAMMAR).map(level =>
+          h('button', {
+            type: 'button', 'aria-current': level === grammarLevel && 'true', onclick: () => openLevel(level)
+          }, level))),
+        h('p', { class: 'lead' }, 'Tematy są ułożone jak w kursie, od podstaw do trudniejszych. Możesz iść po kolei albo otworzyć dowolny.'),
+        h('ol', { class: 'topics' }, topics.map((t, i) => h('li', {},
+          h('button', { type: 'button', onclick: () => openTopic(i) },
+            h('span', { class: 'number' }, i + 1),
+            h('span', {}, h('b', {}, t.title), h('small', { lang: 'pt-PT' }, t.hint))))))
+      ];
+    }
+    const t = topics[topic];
+    const details = DETAILS[grammarLevel][t.id] || [];
+    const article = h('article', { class: 'grammar' },
+      [...t.body, ...(details.length ? [{ part: 'Ujęcie szczegółowe' }] : []), ...details].map(grammarBlock));
+    const part = article.querySelector('.part');
+    if (part) {
+      part.after(contents([...article.querySelectorAll('h3')].filter(x =>
+        part.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    }
+    const step = (to, label) => topics[to] && h('button', { type: 'button', class: 'secondary', onclick: () => openTopic(to) },
+      h('small', {}, label), topics[to].title);
+    return [
+      h('div', { class: 'actions back' },
+        h('button', { type: 'button', class: 'secondary', onclick: () => openTopic(-1) }, `Wszystkie tematy ${grammarLevel}`)),
+      h('h2', {}, t.title),
+      h('p', { class: 'lead' }, `Temat ${topic + 1} z ${topics.length}`),
+      part && h('div', { class: 'actions' },
+        h('button', { type: 'button', class: 'secondary', onclick: () => jump(part) }, 'Przejdź do ujęcia szczegółowego')),
+      article,
+      h('div', { class: 'actions steps' }, step(topic - 1, 'Poprzedni temat'), step(topic + 1, 'Następny temat'))
+    ];
+  }
+
+  // ---------- Fonetyka ----------
+  let phoneticsGroup = 0;
+
+  function openGroup(index) {
+    phoneticsGroup = index;
+    render();
+    main.querySelector('.level-tabs [aria-current]').focus({ preventScroll: true });
+  }
+
+  function soundEntry(sound) {
+    return h('section', { class: 'sound' },
+      h('h3', {}, h('span', { class: 'symbol' }, `[${sound.s}]`), ' ', h('small', {}, sound.name)),
+      h('p', {}, sound.how),
+      h('p', { class: 'spelling' }, 'W pisowni: ', sound.spell),
+      sayButton(sound.ex.map(e => e[0]).join('. '), 'Posłuchaj wszystkich'),
+      h('ul', { class: 'examples' }, sound.ex.map(([word, ipa, pl]) => h('li', {},
+        h('div', {},
+          h('p', {}, h('b', { lang: 'pt-PT' }, word), ' ', h('span', { class: 'word-ipa' }, `/${ipa}/`)),
+          h('p', { class: 'pl' }, pl)),
+        sayButton(word)))));
+  }
+
+  function phoneticsView() {
+    const group = window.PHONETICS[phoneticsGroup];
+    const head = [
+      h('h2', {}, 'Fonetyka'),
+      h('nav', { class: 'level-tabs groups', 'aria-label': 'Grupy dźwięków' }, window.PHONETICS.map((g, i) =>
+        h('button', { type: 'button', 'aria-current': i === phoneticsGroup && 'true', onclick: () => openGroup(i) }, g.tab)))
+    ];
+    if (group.body) {
+      const article = h('article', { class: 'grammar' }, h('h3', { class: 'group-title' }, group.title), h('p', {}, inline(group.intro)));
+      const blocks = group.body.map(grammarBlock);
+      article.append(contents(blocks.filter(b => b.tagName === 'H3')), ...blocks);
+      return [...head, article];
+    }
+    const entries = group.sounds.map(soundEntry);
+    return [
+      ...head,
+      h('article', { class: 'grammar' },
+        h('h3', { class: 'group-title' }, group.title),
+        h('p', {}, inline(group.intro)),
+        h('p', {}, 'Odsłuch czyta całe słowa, bo głos w przeglądarce nie wymawia pojedynczych głosek. Naciśnij symbol, żeby przejść do opisu.'),
+        h('ul', { class: 'chart' }, group.sounds.map((s, i) => h('li', {},
+          h('button', { type: 'button', 'aria-label': `${s.s}, ${s.name}`, onclick: () => jump(entries[i].querySelector('h3')) },
+            h('span', {}, s.s), h('small', { lang: 'pt-PT' }, s.ex[0][0]))))),
+        entries)
     ];
   }
 
@@ -615,7 +756,7 @@
     const { due, next, total } = reviewPlan();
     if (!total) {
       return [h('h2', {}, 'Powtórki'),
-        h('p', { class: 'lead' }, 'Tu pojawią się fiszki z wylosowanymi słowami. Zacznij od losowania w widoku „Dzisiaj”.')];
+        h('p', { class: 'lead' }, 'Tu pojawią się fiszki z wylosowanymi słowami. Zacznij od losowania w zakładce „Słówka”.')];
     }
     return [
       h('h2', {}, session ? 'Koniec sesji' : 'Powtórki'),
@@ -645,17 +786,20 @@
     const today = todaysDraw();
     const content = view === 'history' ? historyView()
       : view === 'review' ? reviewView()
+      : view === 'grammar' ? grammarView()
+      : view === 'phonetics' ? phoneticsView()
       : today && !choosing ? wordsView(today) : drawView();
     main.replaceChildren(...[...notices(), ...content].filter(Boolean));
     const waiting = reviewPlan().due.length;
     document.getElementById('due').textContent = waiting ? ` (${waiting})` : '';
-    document.querySelectorAll('nav button').forEach(b => {
+    document.querySelectorAll('.top nav button').forEach(b => {
       if (b.dataset.view === view) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
   }
 
-  document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.top nav button').forEach(b => b.addEventListener('click', () => {
+    if (view === 'grammar') topic = -1; // ponowne kliknięcie zakładki wraca do listy
     view = b.dataset.view;
     choosing = false;
     if (session && !session.queue.length) session = null; // przerwaną sesję można dokończyć

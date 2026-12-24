@@ -2,10 +2,12 @@
 // bez sieci albo przy bardzo wolnym połączeniu zapisana kopia.
 'use strict';
 
-const CACHE = 'cinco-palavras-v1';
+const CACHE = 'cinco-palavras-v4';
 const FILES = [
   './', 'style.css', 'app.js', 'manifest.webmanifest',
-  'data/a1.js', 'data/a2.js', 'data/b1.js', 'data/unverified.js',
+  'data/a1.js', 'data/a2.js', 'data/b1.js', 'data/unverified.js', 'data/grammar-a1.js',
+  'data/grammar-a1-details-1.js', 'data/grammar-a1-details-2.js', 'data/grammar-a1-details-3.js',
+  'data/phonetics.js',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 const PATIENCE = 4000; // ms

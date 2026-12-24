@@ -118,8 +118,7 @@ main h2 { font: 600 2rem/1.2 var(--display); text-wrap: balance; }
   background: var(--line);
 }
 .azulejos li { container-type: inline-size; aspect-ratio: 1; }
-.azulejos .filler { display: none; }
-.azulejos button, .azulejos .filler {
+.azulejos button {
   --glaze: #fdfefe;
   --paint: var(--cobalt);
   position: relative;
@@ -206,6 +205,58 @@ main h2 { font: 600 2rem/1.2 var(--display); text-wrap: balance; }
 .rules { margin-top: 2rem; }
 main h2:focus { outline: none; }
 
+/* Gramatyka */
+.level-tabs { display: flex; gap: .25rem; max-width: 48rem; margin-top: 1.25rem; border-bottom: 2px solid var(--cobalt); }
+.level-tabs button { min-width: 4.5rem; min-height: 2.75rem; padding: .4rem 1.25rem; border: 0; border-radius: 4px 4px 0 0; background: var(--wash); color: var(--cobalt); font: 600 1.3rem/1.2 var(--display); }
+.level-tabs button:hover { background: var(--line); }
+.level-tabs button[aria-current] { background: var(--cobalt); color: #fff; }
+.topics { margin: 1.5rem 0 0; padding: 0; max-width: 48rem; list-style: none; border-top: 1px solid var(--line); }
+.topics li { border-bottom: 1px solid var(--line); }
+.topics button { display: flex; align-items: baseline; gap: 1rem; width: 100%; padding: .8rem .5rem; border: 0; background: transparent; text-align: left; }
+.topics button:hover { background: var(--wash); }
+.topics .number { flex: 0 0 2rem; font: 600 1.3rem/1.3 var(--display); color: var(--cobalt); text-align: right; }
+.topics b { display: block; font: 600 1.2rem/1.3 var(--display); }
+.topics small { display: block; margin-top: .15rem; font-size: .9375rem; color: var(--muted); }
+.back { margin: 0 0 1.5rem; }
+.grammar { max-width: 48rem; margin-top: 1.5rem; padding: 2rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.grammar > * + * { margin-top: 1rem; }
+.grammar h3 { margin-top: 2rem; font: 600 1.3rem/1.3 var(--display); color: var(--cobalt); }
+.grammar > h3:first-child { margin-top: 0; }
+.grammar .part { margin-top: 3rem; padding-top: 1.75rem; border-top: 2px solid var(--cobalt); font-size: 1.7rem; color: var(--ink); }
+.grammar h3:focus { outline: none; }
+.contents { columns: 2; column-gap: 2rem; margin: 0; padding: 0; list-style: none; }
+.contents li { break-inside: avoid; }
+.contents button { padding: .4rem 0; border: 0; background: transparent; color: var(--cobalt); text-align: left; text-decoration: underline; text-underline-offset: .2em; }
+.contents button:hover { color: var(--cobalt-deep); }
+.grammar i { font-style: normal; font-weight: 600; color: var(--cobalt-deep); }
+.grammar .tip { padding: .9rem 1.1rem; border: 1px solid var(--yellow); border-radius: 4px; background: #fff8e6; }
+.table { overflow-x: auto; }
+.table table { border-collapse: collapse; min-width: min(100%, 26rem); }
+.table th, .table td { padding: .5rem 1.25rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.table tr > :last-child { padding-right: 0; }
+.table thead th { color: var(--muted); font-size: .9375rem; }
+.table tbody [lang] { color: var(--cobalt-deep); font-weight: 600; }
+.steps button { flex: 0 1 auto; text-align: left; }
+.steps small { display: block; font-size: .9375rem; font-weight: 400; }
+
+/* Fonetyka */
+.level-tabs.groups { flex-wrap: wrap; }
+.level-tabs.groups button { min-width: 0; padding-inline: 1rem; font-size: 1.1rem; }
+.chart { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); gap: 3px; margin: 0; padding: 3px; list-style: none; }
+.chart li { outline: 3px solid var(--line); }
+.chart button { width: 100%; height: 100%; min-height: 4.5rem; padding: .35rem .2rem; border: 0; background: #fdfefe; color: var(--cobalt-deep); }
+.chart button:hover { background: var(--wash); }
+.chart span { display: block; font: 600 1.6rem/1.3 "Segoe UI", "Lucida Sans Unicode", sans-serif; }
+.chart small { display: block; font-size: .875rem; color: var(--muted); }
+.sound { padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.grammar .sound { margin-top: 2rem; }
+.grammar .sound h3 { margin: 0; }
+.sound > * + * { margin-top: .75rem; }
+.sound .symbol { font: 600 1.9rem/1.2 "Segoe UI", "Lucida Sans Unicode", sans-serif; }
+.sound h3 small { font: 400 1.0625rem/1.4 var(--body); color: var(--muted); }
+.spelling { color: var(--muted); }
+.word-ipa { margin-left: .4rem; font-family: "Segoe UI", "Lucida Sans Unicode", sans-serif; }
+
 /* Historia */
 .search { display: block; margin-top: 1.5rem; max-width: 26rem; }
 .search input { width: 100%; margin-top: .3rem; padding: .65rem .8rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); }
@@ -232,13 +283,20 @@ main h2:focus { outline: none; }
 }
 
 @media (max-width: 46rem) {
-  .top nav button { padding-inline: .8rem; }
+  .top nav { gap: .15rem; margin-inline: -.5rem; }
+  .top nav button { padding-inline: .5rem; font-size: .9375rem; }
+  .grammar { padding: 1.25rem; }
+  .contents { columns: 1; }
+  .table { font-size: .9375rem; }
+  .table :is(th, td):not(:last-child) { padding-right: .6rem; }
   .flash { padding: 1.5rem 1.25rem; }
   /* Oceny zawsze pod kciukiem, także przy długiej odpowiedzi */
   .grades { position: sticky; bottom: 9px; padding-block: .75rem; background: var(--surface); }
   .grades button { flex: 1 1 0; padding-inline: .5rem; }
-  .azulejos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .azulejos .filler { display: block; }
+  /* Pięć kafelków bez pustego pola: dwa większe u góry, trzy pod nimi */
+  .azulejos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .azulejos li { grid-column: span 2; }
+  .azulejos li:nth-child(-n+2) { grid-column: span 3; }
   .levels { grid-template-columns: 1fr; }
   .entry { padding: 1.25rem; }
   .top-inner, main { padding-inline: 1rem; }
