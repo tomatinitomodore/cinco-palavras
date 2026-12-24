@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinco palavras</title>
+  <meta name="theme-color" content="#1f459c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cinco palavras">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <h1><span lang="pt-PT">Cinco palavras</span></h1>
+      <nav aria-label="Widoki">
+        <button type="button" data-view="today">Dzisiaj</button>
+        <button type="button" data-view="review">Powtórki<span id="due"></span></button>
+        <button type="button" data-view="history">Historia</button>
+      </nav>
+    </div>
+  </header>
+  <div class="tiles" aria-hidden="true"></div>
+  <main id="main"></main>
+
+  <script src="data/a1.js"></script>
+  <script src="data/a2.js"></script>
+  <script src="data/b1.js"></script>
+  <script src="data/unverified.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
