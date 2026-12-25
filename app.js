@@ -165,15 +165,7 @@
     return first;
   }
 
-  // Ćwiczenie z gramatyki rozwiązane błędnie wraca jak fiszka: state.cards['ex:A1/ser/3'].
-  const keyOf = c => c.ex ? `ex:${c.ex}` : `${c.dir}:${c.word}`;
-
-  function exerciseCards() {
-    return Object.entries(state.cards)
-      .filter(([k, c]) => k.startsWith('ex:') && exercises.has(k.slice(3)) &&
-        c && INTERVALS[c.step] && DAY.test(c.due) && DAY.test(c.last))
-      .map(([k, c]) => ({ ex: k.slice(3), step: c.step, due: c.due, last: c.last }));
-  }
+  const keyOf = c => `${c.dir}:${c.word}`;
 
   function storeCard(key, step, known) {
     const today = dateKey();
@@ -209,13 +201,8 @@
       const when = c.due <= today ? addDays(today, 1) : c.due;
       if (!next || when < next) next = when;
     });
-    const tracked = exerciseCards();
-    for (const c of tracked) {
-      if (c.due <= today) due.push(c);
-      else if (!next || c.due < next) next = c.due;
-    }
     due.sort((a, b) => failed(b) - failed(a) || (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
-    return { due, next, total: first.size + tracked.length };
+    return { due, next, total: first.size };
   }
 
   const nextStep = (step, known) => known ? Math.min(step + 1, INTERVALS.length - 1) : 0;
@@ -226,7 +213,7 @@
     const key = keyOf(c);
     if (state.cards[key] && state.cards[key].last === dateKey()) return;
     storeCard(key, nextStep(c.step, known), known);
-    logAnswer(known && c.ex);
+    logAnswer();
     save();
   }
 
@@ -243,7 +230,6 @@
     const counts = practiceCounts();
     const times = c => counts[keyOf(c)] || 0;
     const order = (a, b) => failed(b) - failed(a) || a.times - b.times || a.step - b.step || a.random - b.random;
-    const tracked = exerciseCards().map(c => ({ ...c, extra: true, times: times(c), random: Math.random() }));
     return [...firstDraws()].map(([w, date]) => {
       const pair = ['pt', 'pl'].map(dir => {
         const c = card(w, dir, date);
@@ -251,7 +237,7 @@
       });
       const c = pair.sort(order)[0];
       return { ...c, times: pair[0].times + pair[1].times };
-    }).concat(tracked).sort(order).slice(0, SESSION_MAX);
+    }).sort(order).slice(0, SESSION_MAX);
   }
 
   // Dobra odpowiedź ponad plan nie wydłuża odstępu, zła skraca go do jednego dnia.
@@ -262,14 +248,13 @@
     const counts = practiceCounts();
     state.practice = { date: today, counts: { ...counts, [key]: (counts[key] || 0) + 1 } };
     if (!known) storeCard(key, 0, false);
-    logAnswer(known && c.ex);
+    logAnswer();
     save();
   }
 
-  // Odpowiedź w temacie gramatyki: dobra zalicza ćwiczenie, zła przenosi je do powtórek.
+  // Odpowiedź w temacie gramatyki: dobra zalicza ćwiczenie. Powtórki są tylko dla słówek.
   function saveExercise(key, ok) {
     if (storageOk) state = load();
-    if (!ok) storeCard(`ex:${key}`, 0, false);
     logAnswer(ok && key);
     save();
   }
@@ -803,28 +788,34 @@
     focusTask();
   }
 
-  const unsolved = keys => keys.filter(k => !(state.solved && state.solved[k]));
+  // Zestaw to po 10 losowych ćwiczeń z każdego typu, od łatwiejszego do trudniejszego.
+  // Pomija ćwiczenia z poprzedniego zestawu w tym temacie; później wracają do puli.
+  const PER_STAGE = 10;
 
-  // Stopnie trudności idą po kolei, a w każdym stopniu kolejność jest za każdym razem losowa.
-  // Bez «all» po przerwie zostają tylko ćwiczenia jeszcze nierozwiązane.
-  function startDrill(all) {
-    const every = exercisesOf(GRAMMAR[grammarLevel][topic]);
-    const left = unsolved(every);
-    const pool = all || !left.length ? every : left;
-    drill = { index: 0, right: 0, keys: STAGES.flatMap((_, i) => shuffled(pool.filter(k => exercises.get(k).stage === i + 1))) };
+  function startDrill() {
+    if (storageOk) state = load();
+    const id = `${grammarLevel}/${GRAMMAR[grammarLevel][topic].id}`;
+    const sets = state.sets && typeof state.sets === 'object' ? state.sets : {};
+    const previous = new Set(sets[id]);
+    const used = new Set(); // to samo zdanie nie trafia do zestawu dwa razy
+    const keys = STAGES.flatMap((_, i) => {
+      const picked = [];
+      for (const key of shuffled(topicExercises.get(id))) {
+        const ex = exercises.get(key);
+        if (ex.stage !== i + 1 || previous.has(key) || used.has(ex.pl)) continue;
+        used.add(ex.pl);
+        picked.push(key);
+        if (picked.length === PER_STAGE) break;
+      }
+      return picked;
+    });
+    state.sets = { ...sets, [id]: keys };
+    save();
+    drill = { index: 0, right: 0, keys };
     showDrill();
   }
 
-  function drillButtons(t) {
-    const keys = exercisesOf(t);
-    const left = unsolved(keys).length;
-    const begun = left > 0 && left < keys.length;
-    return [
-      h('button', { type: 'button', class: 'primary', onclick: () => startDrill(false) }, begun ? `Ćwicz dalej (zostało ${left})` : 'Ćwicz ten temat'),
-      begun && h('button', { type: 'button', class: 'secondary', onclick: () => startDrill(true) }, 'Ćwicz od początku')
-    ];
-  }
-
+  const drillButton = label => h('button', { type: 'button', class: 'primary', onclick: startDrill }, label);
   function drillView(t) {
     const { keys } = drill;
     const back = h('button', { type: 'button', class: 'secondary', onclick: () => openTopic(topic) }, 'Wróć do wyjaśnień');
@@ -835,10 +826,10 @@
         h('h2', {}, `Ćwiczenia: ${t.title}`),
         h('p', { class: 'lead' }, `Dobre odpowiedzi: ${drill.right} z ${keys.length}.`),
         h('p', { class: 'lead' }, wrong
-          ? 'Ćwiczenia z błędem wrócą jutro w zakładce „Powtórki” i będą wracać codziennie, aż odpowiesz dobrze.'
-          : 'Wszystko dobrze. Możesz przejść do kolejnego tematu.'),
+          ? 'Ćwiczenia z tego zestawu wracają do puli, więc jeszcze na nie trafisz.'
+          : 'Wszystko dobrze. Możesz wylosować następny zestaw albo przejść do kolejnego tematu.'),
         h('div', { class: 'actions' },
-          h('button', { type: 'button', class: 'primary', onclick: () => startDrill(true) }, 'Ćwicz jeszcze raz'),
+          drillButton('Następny zestaw'),
           back,
           next && h('button', { type: 'button', class: 'secondary', onclick: () => openTopic(topic + 1) }, `Następny temat: ${next.title}`))
       ];
@@ -892,11 +883,11 @@
       h('h2', {}, t.title),
       h('p', { class: 'lead' }, `Temat ${topic + 1} z ${topics.length}`),
       h('div', { class: 'actions' },
-        drillButtons(t),
+        drillButton('Ćwicz ten temat'),
         part && h('button', { type: 'button', class: 'secondary', onclick: () => jump(part) }, 'Przejdź do ujęcia szczegółowego')),
       article,
       h('div', { class: 'actions' },
-        drillButtons(t)),
+        drillButton('Ćwicz ten temat')),
       h('div', { class: 'actions steps' }, step(topic - 1, 'Poprzedni temat'), step(topic + 1, 'Następny temat'))
     ];
   }
@@ -967,7 +958,6 @@
   }
 
   function focusReview() {
-    if (main.querySelector('.exercise')) { focusTask(); return; }
     const target = main.querySelector('.reveal, .answer') || main.querySelector('h2');
     if (target.tagName === 'H2') target.tabIndex = -1;
     target.focus();
@@ -1026,13 +1016,6 @@
 
   function cardView() {
     const c = session.queue[0];
-    if (c.ex) {
-      return [
-        h('h2', {}, 'Powtórki'),
-        h('p', { class: 'lead' }, `Gramatyka, zadanie ${session.answered + 1} z ${session.total}`),
-        exerciseCard(exercises.get(c.ex), settle, nextCard)
-      ];
-    }
     const w = words.get(c.word);
     const toPolish = c.dir === 'pt';
     return [
@@ -1058,7 +1041,7 @@
     const { due, next, total } = reviewPlan();
     if (!total) {
       return [h('h2', {}, 'Powtórki'),
-        h('p', { class: 'lead' }, 'Tu pojawią się fiszki z wylosowanymi słowami i ćwiczenia z gramatyki, w których był błąd. Zacznij od losowania w zakładce „Słówka”.')];
+        h('p', { class: 'lead' }, 'Tu pojawią się fiszki z wylosowanymi słowami. Zacznij od losowania w zakładce „Słówka”.')];
     }
     return [
       h('h2', {}, session ? 'Koniec sesji' : 'Powtórki'),
@@ -1073,7 +1056,6 @@
           !due.length ? 'Ćwicz dalej' : session ? 'Powtarzaj dalej' : 'Zacznij powtórki')),
       h('p', { class: 'lead rules' },
         `Nowe słowo wraca następnego dnia, a potem po ${INTERVALS.slice(1, -1).join(', ')} i ${INTERVALS[INTERVALS.length - 1]} dniach. Jeśli go nie pamiętasz, trafia do puli najczęstszych powtórek: wraca codziennie, na początku kolejki, aż je sobie przypomnisz. Każde słowo ćwiczysz w obu kierunkach, ale nie w tej samej sesji, żeby jedna strona nie podpowiadała drugiej.`),
-      h('p', { class: 'lead' }, 'Ćwiczenia z gramatyki, w których był błąd, wracają tu według tych samych zasad.'),
       h('p', { class: 'lead keys' }, 'Fiszkę możesz ocenić klawiszami: 1 to „Nie pamiętam”, 2 to „Pamiętam”.')
     ];
   }
@@ -1133,8 +1115,7 @@
         figure('Wszystkie dni nauki', days.size),
         figure('Poznane słowa', stats.length),
         figure('Opanowane słowa', mastered),
-        figure('Rozwiązane ćwiczenia', `${solvedIn(allExercises)} z ${allExercises.length}`),
-        figure('Ćwiczenia w powtórkach', exerciseCards().length)),
+        figure('Rozwiązane ćwiczenia', `${solvedIn(allExercises)} z ${allExercises.length}`)),
       h('section', { class: 'stats' },
         h('p', { class: 'lead' }, 'Opanowane słowo to takie, które pamiętasz w obu kierunkach także po tygodniu przerwy. Dzień nauki to dzień z losowaniem, powtórką lub ćwiczeniem.'),
         h('h3', {}, 'Słowa według poziomów'),
@@ -1160,7 +1141,7 @@
   const GREETING = 'Olá! Vamos aprender português?';
   const TABS = [
     ['today', 'Słówka', 'cinco por dia', 'Pięć kafelków, pięć nowych słów. Wybierz poziom i temat, odsłoń je i posłuchaj, jak brzmią w prawdziwych zdaniach.'],
-    ['review', 'Powtórki', 'outra vez!', 'Tu słowa i gramatyka zostają w głowie. Znane wracają coraz rzadziej, a oporne codziennie, aż się poddadzą.'],
+    ['review', 'Powtórki', 'outra vez!', 'Tu słowa zostają w głowie. Znane wracają coraz rzadziej, a oporne codziennie, aż się poddadzą.'],
     ['grammar', 'Gramatyka', 'sou ou estou?', 'Od pierwszego „jestem” po czas przeszły. Przeczytaj wyjaśnienie, zejdź głębiej, jeśli chcesz, i od razu sprawdź się w ćwiczeniach.'],
     ['phonetics', 'Fonetyka', 'pão, não, coração', 'Szumiące „s”, znikające „e” i nosowe „ão”. Poznaj każdy dźwięk, posłuchaj go i powtórz na głos.'],
     ['history', 'Historia', 'até agora', 'Zobacz, ile już za Tobą. Znajdź dowolne poznane słowo i zabierz postępy na inne urządzenie.'],

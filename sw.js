@@ -2,7 +2,7 @@
 // bez sieci albo przy bardzo wolnym połączeniu zapisana kopia.
 'use strict';
 
-const CACHE = 'cinco-palavras-v6';
+const CACHE = 'cinco-palavras-v8';
 const FILES = [
   './', 'style.css', 'app.js', 'manifest.webmanifest',
   'data/a1.js', 'data/a2.js', 'data/b1.js', 'data/unverified.js', 'data/grammar-a1.js',
