@@ -143,6 +143,7 @@ main h2 { font: 600 2rem/1.2 var(--display); text-wrap: balance; }
   font-weight: 600;
 }
 .primary:hover { background: var(--action-hover); }
+.primary:disabled { background: var(--line); color: var(--muted); cursor: default; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
 .secondary {
   padding: .7rem 1.25rem;
@@ -304,6 +305,40 @@ main h2:focus { outline: none; }
 .spelling { color: var(--muted); }
 .word-ipa { margin-left: .4rem; font-family: "Segoe UI", "Lucida Sans Unicode", sans-serif; }
 
+/* Ćwiczenia */
+.sentence { font: 600 1.6rem/1.45 var(--display); color: var(--cobalt-deep); }
+.blank { display: inline-block; min-width: 3.5rem; border-bottom: 2px solid var(--cobalt); }
+.exercise .translation { margin-top: .35rem; color: var(--muted); }
+.work { margin-top: 1.5rem; }
+.options, .chips, .letters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.options button, .chips button { min-height: 2.75rem; padding: .5rem 1.1rem; border: 1px solid var(--cobalt); border-radius: 4px; background: var(--surface); color: var(--cobalt-deep); font-size: 1.125rem; }
+.options button:hover:not(:disabled), .chips button:hover:not(:disabled) { background: var(--wash); }
+.options button:disabled, .chips button:disabled { cursor: default; border-color: var(--line); }
+.options button.chosen { border: 2px solid var(--ink); font-weight: 600; }
+.built { min-height: 3.75rem; margin-bottom: 1rem; padding: .5rem 0; border-bottom: 2px solid var(--cobalt); }
+.typed { width: min(100%, 20rem); padding: .65rem .8rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); font-size: 1.125rem; }
+.letters { margin-top: .75rem; gap: .25rem; }
+.letters button { min-width: 2.5rem; min-height: 2.5rem; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--wash); color: var(--cobalt-deep); }
+.work .hint { margin-top: .75rem; color: var(--muted); }
+.verdict { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.verdict > * + * { margin-top: .75rem; }
+.verdict .result { font: 600 1.4rem/1.3 var(--display); }
+.verdict i { font-style: normal; font-weight: 600; color: var(--cobalt-deep); }
+.verdict .definition p { font-size: 1.125rem; font-weight: 600; }
+
+/* Wybór tematu słów */
+.pick { display: block; max-width: 26rem; margin-bottom: 1.5rem; }
+.pick[hidden] { display: none; }
+.pick select { width: 100%; margin-top: .3rem; padding: .65rem .8rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); color: inherit; font: inherit; }
+
+/* Statystyki */
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 48rem; margin: 1.5rem 0 0; border-top: 2px solid var(--cobalt); }
+.figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); }
+.figures dd { margin: 0; font: 600 2.25rem/1.2 var(--display); color: var(--cobalt-deep); }
+.figures dt { color: var(--muted); }
+.stats h3 { margin-top: 2.5rem; font: 600 1.3rem/1.3 var(--display); }
+.stats .table, .stats .examples { max-width: 48rem; margin-top: .75rem; }
+
 /* Historia */
 .search { display: block; margin-top: 1.5rem; max-width: 26rem; }
 .search input { width: 100%; margin-top: .3rem; padding: .65rem .8rem; border: 1px solid var(--muted); border-radius: 4px; background: var(--surface); }
@@ -347,6 +382,7 @@ main h2:focus { outline: none; }
   .azulejos li { grid-column: span 2; }
   .azulejos li:nth-child(-n+2) { grid-column: span 3; }
   .levels { grid-template-columns: 1fr; }
+  .figures { grid-template-columns: repeat(2, 1fr); }
   .entry { padding: 1.25rem; }
   .top-inner, main { padding-inline: 1rem; }
 }

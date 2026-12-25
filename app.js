@@ -19,6 +19,8 @@
     adv: ['', 'przysłówek'],
     conj: ['', 'spójnik'],
     prep: ['', 'wyrażenie przyimkowe'],
+    pre: ['', 'przyimek'],
+    num: ['', 'liczebnik'],
     pron: ['', 'zaimek'],
     interj: ['', 'wykrzyknik, zwrot']
   };
@@ -26,12 +28,16 @@
   // ---------- Baza słów ----------
   const words = new Map(); // klucz: słowo
   const pools = {};
+  const themes = {}; // poziom -> nazwy tematów; wiersz „@ Nazwa” zaczyna temat
   for (const level of Object.keys(LEVELS)) {
     pools[level] = [];
+    themes[level] = ['Podstawy'];
     for (const line of window.WORDS_RAW[level].trim().split('\n')) {
+      if (!line.trim()) continue;
+      if (line.startsWith('@ ')) { themes[level].push(line.slice(2).trim()); continue; }
       const [word, pos, ipa, senses, definition] = line.trim().split(' | ');
       words.set(word, {
-        word, pos, ipa, definition, level,
+        word, pos, ipa, definition, level, theme: themes[level][themes[level].length - 1],
         senses: senses.split(' # ').map(s => {
           const [pl, ...parts] = s.split(' = ');
           const examples = [];
@@ -43,6 +49,26 @@
     }
   }
   const unverified = new Set(window.UNVERIFIED);
+
+  // ---------- Baza ćwiczeń ----------
+  const exercises = new Map(); // klucz „A1/ser/3”: poziom, temat, numer w temacie
+  const topicExercises = new Map(); // „A1/ser” -> klucze
+  for (const [level, raw] of Object.entries({ A1: window.EXERCISES_A1 })) {
+    let id = '';
+    for (const line of raw.trim().split('\n')) {
+      if (line.startsWith('@ ')) { id = `${level}/${line.slice(2).trim()}`; topicExercises.set(id, []); continue; }
+      const [type, text, ...rest] = line.trim().split(' | ');
+      const kind = type[0];
+      const stage = Number(type[1]) || { w: 1, p: 2, u: 3 }[kind];
+      const list = topicExercises.get(id);
+      const key = `${id}/${list.length}`;
+      const variants = s => s.split(' / ');
+      exercises.set(key, kind === 'u'
+        ? { key, kind, stage, answers: variants(text), pl: rest[0], why: rest[1], spare: rest[2] }
+        : { key, kind, stage, text, answers: variants(rest[0]), extra: rest[1], pl: rest[2], why: rest[3] });
+      list.push(key);
+    }
+  }
 
   // ---------- Zapis ----------
   let storageOk = true;
@@ -81,8 +107,10 @@
     return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
   }
 
-  function timesDrawn(level) {
-    const counts = new Map(pools[level].map(w => [w, 0]));
+  const poolOf = (level, theme) => theme ? pools[level].filter(w => words.get(w).theme === theme) : pools[level];
+
+  function timesDrawn(level, theme) {
+    const counts = new Map(poolOf(level, theme).map(w => [w, 0]));
     for (const draw of state.draws) {
       for (const w of draw.words) if (counts.has(w)) counts.set(w, counts.get(w) + 1);
     }
@@ -90,9 +118,9 @@
   }
 
   // Słowo wraca dopiero wtedy, gdy wszystkie pozostałe z poziomu też już były.
-  function pickWords(level) {
-    const counts = timesDrawn(level);
-    const shuffled = [...pools[level]];
+  function pickWords(level, theme) {
+    const counts = timesDrawn(level, theme);
+    const shuffled = [...counts.keys()];
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -100,8 +128,8 @@
     return shuffled.sort((a, b) => counts.get(a) - counts.get(b)).slice(0, PER_DAY);
   }
 
-  function remaining(level) {
-    const values = [...timesDrawn(level).values()];
+  function remaining(level, theme) {
+    const values = [...timesDrawn(level, theme).values()];
     const min = Math.min(...values);
     return values.filter(v => v === min).length;
   }
@@ -137,6 +165,30 @@
     return first;
   }
 
+  // Ćwiczenie z gramatyki rozwiązane błędnie wraca jak fiszka: state.cards['ex:A1/ser/3'].
+  const keyOf = c => c.ex ? `ex:${c.ex}` : `${c.dir}:${c.word}`;
+
+  function exerciseCards() {
+    return Object.entries(state.cards)
+      .filter(([k, c]) => k.startsWith('ex:') && exercises.has(k.slice(3)) &&
+        c && INTERVALS[c.step] && DAY.test(c.due) && DAY.test(c.last))
+      .map(([k, c]) => ({ ex: k.slice(3), step: c.step, due: c.due, last: c.last }));
+  }
+
+  function storeCard(key, step, known) {
+    const today = dateKey();
+    const miss = ((state.cards[key] && state.cards[key].miss) || 0) + (known ? 0 : 1);
+    state.cards[key] = { step, due: addDays(today, INTERVALS[step]), last: today, ...(miss ? { miss } : {}) };
+  }
+
+  // Dni, w których coś powtarzano lub ćwiczono: state.days['2026-12-25'] = liczba odpowiedzi.
+  function logAnswer(solved) {
+    if (!state.solved || typeof state.solved !== 'object') state.solved = {};
+    if (solved) state.solved[solved] = 1;
+    if (!state.days || typeof state.days !== 'object') state.days = {};
+    state.days[dateKey()] = (state.days[dateKey()] || 0) + 1;
+  }
+
   // Fiszki niezapamiętane ostatnim razem mają pierwszeństwo przed resztą.
   const failed = c => c.step === 0 && c.last !== '';
 
@@ -157,8 +209,13 @@
       const when = c.due <= today ? addDays(today, 1) : c.due;
       if (!next || when < next) next = when;
     });
+    const tracked = exerciseCards();
+    for (const c of tracked) {
+      if (c.due <= today) due.push(c);
+      else if (!next || c.due < next) next = c.due;
+    }
     due.sort((a, b) => failed(b) - failed(a) || (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
-    return { due, next, total: first.size };
+    return { due, next, total: first.size + tracked.length };
   }
 
   const nextStep = (step, known) => known ? Math.min(step + 1, INTERVALS.length - 1) : 0;
@@ -166,11 +223,10 @@
   // Liczy się pierwsza ocena danego dnia, także gdy aplikacja jest otwarta w dwóch kartach.
   function saveGrade(c, known) {
     if (storageOk) state = load(); // inna karta przeglądarki mogła coś zapisać
-    const today = dateKey();
-    const key = `${c.dir}:${c.word}`;
-    if (state.cards[key] && state.cards[key].last === today) return;
-    const step = nextStep(c.step, known);
-    state.cards[key] = { step, due: addDays(today, INTERVALS[step]), last: today };
+    const key = keyOf(c);
+    if (state.cards[key] && state.cards[key].last === dateKey()) return;
+    storeCard(key, nextStep(c.step, known), known);
+    logAnswer(known && c.ex);
     save();
   }
 
@@ -185,8 +241,9 @@
   // W jednej sesji słowo jest tylko w jednym kierunku; w następnej zwykle w drugim.
   function practiceBatch() {
     const counts = practiceCounts();
-    const times = c => counts[`${c.dir}:${c.word}`] || 0;
+    const times = c => counts[keyOf(c)] || 0;
     const order = (a, b) => failed(b) - failed(a) || a.times - b.times || a.step - b.step || a.random - b.random;
+    const tracked = exerciseCards().map(c => ({ ...c, extra: true, times: times(c), random: Math.random() }));
     return [...firstDraws()].map(([w, date]) => {
       const pair = ['pt', 'pl'].map(dir => {
         const c = card(w, dir, date);
@@ -194,19 +251,30 @@
       });
       const c = pair.sort(order)[0];
       return { ...c, times: pair[0].times + pair[1].times };
-    }).sort(order).slice(0, SESSION_MAX);
+    }).concat(tracked).sort(order).slice(0, SESSION_MAX);
   }
 
   // Dobra odpowiedź ponad plan nie wydłuża odstępu, zła skraca go do jednego dnia.
   function savePractice(c, known) {
     if (storageOk) state = load();
     const today = dateKey();
-    const key = `${c.dir}:${c.word}`;
+    const key = keyOf(c);
     const counts = practiceCounts();
     state.practice = { date: today, counts: { ...counts, [key]: (counts[key] || 0) + 1 } };
-    if (!known) state.cards[key] = { step: 0, due: addDays(today, INTERVALS[0]), last: today };
+    if (!known) storeCard(key, 0, false);
+    logAnswer(known && c.ex);
     save();
   }
+
+  // Odpowiedź w temacie gramatyki: dobra zalicza ćwiczenie, zła przenosi je do powtórek.
+  function saveExercise(key, ok) {
+    if (storageOk) state = load();
+    if (!ok) storeCard(`ex:${key}`, 0, false);
+    logAnswer(ok && key);
+    save();
+  }
+
+  const solvedIn = keys => keys.filter(k => state.solved && state.solved[k]).length;
 
   const meanings = w => w.senses.flatMap(s => s.pl.split(/[,;] /));
 
@@ -319,7 +387,8 @@
     if (choosing || !todaysDraw()) {
       // Nowe losowanie zastępuje dzisiejsze, a zastąpione słowa wracają do puli.
       state.draws = state.draws.filter(d => d.date !== dateKey());
-      state.draws.push({ date: dateKey(), level, words: pickWords(level) });
+      const theme = themes[level].length > 1 ? main.querySelector('.pick select').value : '';
+      state.draws.push({ date: dateKey(), level, words: pickWords(level, theme) });
       state.level = level;
       save();
     }
@@ -335,8 +404,18 @@
     main.querySelector(value ? 'input[name="level"]:checked' : '.change').focus();
   }
 
+  // Lista tematów jest widoczna tylko przy poziomie, który je ma.
+  function themePicker(level) {
+    return h('label', { class: 'pick', hidden: themes[level].length < 2 }, 'Temat',
+      h('select', {},
+        h('option', { value: '' }, 'Wszystkie tematy'),
+        themes[level].map(t => h('option', { value: t },
+          `${t} (pozostało ${remaining(level, t)} z ${poolOf(level, t).length})`))));
+  }
+
   function drawView() {
     const redraw = Boolean(todaysDraw());
+    const chosen = LEVELS[state.level] ? state.level : 'A1';
     return [
       h('h2', {}, redraw ? 'Zmień poziom' : 'Wylosuj słowa na dziś'),
       h('p', { class: 'lead' }, redraw
@@ -346,11 +425,15 @@
         h('legend', {}, 'Poziom'),
         Object.entries(LEVELS).map(([id, desc]) =>
           h('label', { class: 'level' },
-            h('input', { type: 'radio', name: 'level', value: id, checked: id === (LEVELS[state.level] ? state.level : 'A1') }),
+            h('input', {
+              type: 'radio', name: 'level', value: id, checked: id === chosen,
+              onchange: () => main.querySelector('.pick').replaceWith(themePicker(id))
+            }),
             h('span', { class: 'box' },
               h('strong', {}, id),
               h('small', {}, desc),
               h('small', {}, `Pozostało do wylosowania: ${remaining(id)} z ${pools[id].length}`))))),
+      themePicker(chosen),
       h('div', { class: 'actions' },
         h('button', { type: 'button', class: 'primary', onclick: draw }, 'Losuj 5 słów'),
         redraw && h('button', { type: 'button', class: 'secondary', onclick: () => setChoosing(false) }, 'Zostaw dzisiejsze słowa'))
@@ -427,12 +510,14 @@
       const known = d.words.filter(w => words.has(w));
       if (known.length) byDate.set(d.date, { date: d.date, level: d.level, words: known });
     }
-    if (!byDate.size) return null;
-    const cards = data.cards && typeof data.cards === 'object' && !Array.isArray(data.cards) ? data.cards : {};
+    const map = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+    const cards = map(data.cards);
+    const solved = map(data.solved);
+    if (!byDate.size && !Object.keys(cards).length && !Object.keys(solved).length) return null;
     return {
       level: LEVELS[data.level] ? data.level : 'A1',
       draws: [...byDate.values()].sort((a, b) => a.date < b.date ? -1 : 1),
-      cards
+      cards, solved, days: map(data.days)
     };
   }
 
@@ -457,9 +542,9 @@
           status.replaceChildren(h('p', {}, 'W tym pliku nie ma postępów z tej aplikacji. Wybierz plik „cinco-palavras-….txt”.'));
           return;
         }
-        const last = next.draws[next.draws.length - 1].date;
+        const last = next.draws.length ? longDate(next.draws[next.draws.length - 1].date) : 'brak';
         status.replaceChildren(
-          h('p', {}, `Słowa w pliku: ${count(next)}, ostatnie losowanie: ${longDate(last)}. Zastąpią postępy na tym urządzeniu (słowa: ${count(state)}).`),
+          h('p', {}, `Słowa w pliku: ${count(next)}, ostatnie losowanie: ${last}. Zastąpią postępy na tym urządzeniu (słowa: ${count(state)}).`),
           h('div', { class: 'actions' },
             h('button', {
               type: 'button', class: 'primary', onclick: () => {
@@ -479,7 +564,7 @@
       h('h3', {}, 'Kopia i przenoszenie postępów'),
       h('p', { class: 'lead' }, 'Postępy są zapisane tylko na tym urządzeniu. Zapisz je do pliku, żeby mieć kopię albo wczytać je na innym urządzeniu.'),
       h('div', { class: 'actions' },
-        state.draws.length > 0 && h('button', { type: 'button', class: 'secondary', onclick: exportProgress }, 'Zapisz do pliku'),
+        (state.draws.length > 0 || state.days) && h('button', { type: 'button', class: 'secondary', onclick: exportProgress }, 'Zapisz do pliku'),
         h('button', { type: 'button', class: 'secondary', onclick: () => picker.click() }, 'Wczytaj z pliku')),
       picker, status);
   }
@@ -555,8 +640,12 @@
   const contents = headings => h('ul', { class: 'contents', 'aria-label': 'Spis treści' }, headings.map(x =>
     h('li', {}, h('button', { type: 'button', onclick: () => jump(x) }, x.textContent))));
 
+  let drill = null; // { keys, index, right } w trakcie ćwiczenia tematu
+  const STAGES = ['wybór słowa', 'wpisywanie', 'układanie zdań'];
+
   function openTopic(index) {
     const previous = topic;
+    drill = null;
     topic = index;
     render();
     if (index < 0) {
@@ -576,8 +665,201 @@
     main.querySelector('.level-tabs [aria-current]').focus();
   }
 
+  // ---------- Ćwiczenia ----------
+  const exercisesOf = t => topicExercises.get(`${grammarLevel}/${t.id}`) || [];
+  const tidy = s => s.toLowerCase().replace(/,/g, '').replace(/\s+/g, ' ').trim();
+
+  function shuffled(list) {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  // Pełne zdanie po uzupełnieniu; układane zdania są w danych bez wielkiej litery i kropki.
+  function fullSentence(ex) {
+    const answer = ex.answers[0];
+    if (ex.kind !== 'u') return ex.text.replace('___', answer);
+    return answer[0].toUpperCase() + answer.slice(1) + (answer.endsWith('?') ? '' : '.');
+  }
+
+  // onAnswer(ok) zapisuje wynik od razu, onNext przechodzi dalej po przeczytaniu wyjaśnienia.
+  function exerciseCard(ex, onAnswer, onNext) {
+    const feedback = h('div', { role: 'status' });
+    const work = h('div', { class: 'work' });
+    let done = false;
+
+    const finish = (given, ok) => {
+      if (done) return;
+      done = true;
+      work.querySelectorAll('button, input').forEach(x => { x.disabled = true; });
+      work.querySelectorAll('.hint, .letters, .actions').forEach(x => x.remove());
+      onAnswer(ok);
+      const next = h('button', { type: 'button', class: 'primary', onclick: onNext }, 'Dalej');
+      const sentence = fullSentence(ex);
+      feedback.replaceChildren(h('div', { class: 'verdict' },
+        h('p', { class: 'result' }, ok ? 'Dobrze!' : 'Jeszcze nie.'),
+        !ok && h('p', {}, 'Twoja odpowiedź: ', h('span', { lang: 'pt-PT' }, given)),
+        h('div', { class: 'definition' }, h('p', { lang: 'pt-PT' }, sentence), sayButton(sentence)),
+        h('p', {}, inline(ex.why)),
+        h('div', { class: 'actions' }, next)));
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'nearest' });
+    };
+
+    if (ex.kind === 'w') {
+      work.append(h('div', { class: 'options', lang: 'pt-PT' }, shuffled([ex.answers[0], ...ex.extra.split(', ')]).map(o =>
+        h('button', {
+          type: 'button', onclick: e => { e.currentTarget.classList.add('chosen'); finish(o, o === ex.answers[0]); }
+        }, o))));
+    } else if (ex.kind === 'p') {
+      const input = h('input', {
+        type: 'text', class: 'typed', lang: 'pt-PT', 'aria-label': 'Brakujące słowo',
+        autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false'
+      });
+      const note = h('p', { class: 'hint', role: 'status' });
+      let warned = false;
+      const letter = l => h('button', {
+        type: 'button', 'aria-label': `Wstaw ${l}`, onclick: () => {
+          input.setRangeText(l, input.selectionStart, input.selectionEnd, 'end');
+          input.focus();
+        }
+      }, l);
+      work.append(h('form', {
+        onsubmit: e => {
+          e.preventDefault();
+          const given = tidy(input.value);
+          if (!given) { input.focus(); return; }
+          const ok = ex.answers.some(a => tidy(a) === given);
+          // Za sam brak znaku nad literą jest jedna dodatkowa próba.
+          if (!ok && !warned && ex.answers.some(a => plain(tidy(a)) === plain(given))) {
+            warned = true;
+            note.textContent = 'Prawie. Sprawdź znaki przy literach i spróbuj jeszcze raz.';
+            input.focus();
+            return;
+          }
+          finish(input.value.trim(), ok);
+        }
+      },
+      input,
+      h('div', { class: 'letters', lang: 'pt-PT' }, [...'áàâãçéêíóôõú'].map(letter)),
+      h('p', { class: 'hint' }, `Podpowiedź: ${ex.extra}`),
+      note,
+      h('div', { class: 'actions' }, h('button', { type: 'submit', class: 'primary' }, 'Sprawdź'))));
+    } else {
+      const words = ex.answers[0].replace(/[,?]/g, '').split(' ');
+      const tokens = shuffled(ex.spare ? [...words, ex.spare] : words);
+      const chosen = [];
+      const built = h('div', { class: 'chips built', lang: 'pt-PT', role: 'group', 'aria-label': 'Twoje zdanie' });
+      const pool = h('div', { class: 'chips', lang: 'pt-PT', role: 'group', 'aria-label': 'Słowa do ułożenia' });
+      const check = h('button', {
+        type: 'button', class: 'primary', onclick: () => {
+          const given = chosen.map(i => tokens[i]).join(' ');
+          if (chosen.length < words.length) return;
+          finish(given, ex.answers.some(a => tidy(a.replace('?', '')) === tidy(given)));
+        }
+      }, 'Sprawdź');
+      const focusNext = () => (chosen.length < words.length && pool.querySelector('button') || check).focus();
+      const show = () => {
+        built.replaceChildren(...chosen.map((t, i) => h('button', {
+          type: 'button', onclick: () => { chosen.splice(i, 1); show(); focusNext(); }
+        }, tokens[t])));
+        pool.replaceChildren(...tokens.map((t, i) => chosen.includes(i) ? null : h('button', {
+          type: 'button', onclick: () => { chosen.push(i); show(); focusNext(); }
+        }, t)).filter(Boolean));
+        check.disabled = chosen.length < words.length;
+      };
+      show();
+      work.append(built, pool, h('p', { class: 'hint' }, `${ex.spare ? 'Jedno słowo jest zbędne. ' : ''}Naciskaj słowa po kolei. Naciśnij słowo w zdaniu, żeby je cofnąć.`),
+        h('div', { class: 'actions' }, check));
+    }
+
+    const tasks = { w: 'Wybierz brakujące słowo', p: 'Wpisz brakujące słowo', u: 'Ułóż zdanie po portugalsku' };
+    return h('article', { class: 'flash exercise' },
+      h('p', { class: 'task' }, tasks[ex.kind]),
+      ex.kind === 'u'
+        ? h('p', { class: 'sentence' }, ex.pl)
+        : [h('p', { class: 'sentence', lang: 'pt-PT' }, ex.text.split('___').flatMap((part, i) =>
+            i ? [h('span', { class: 'blank' }, '\u00a0'), part] : [part])),
+          h('p', { class: 'translation' }, ex.pl)],
+      work, feedback);
+  }
+
+  const coarse = matchMedia('(pointer: coarse)');
+
+  // Na telefonie bez fokusu w polu, żeby klawiatura nie zasłoniła zdania.
+  function focusTask() {
+    const input = !coarse.matches && main.querySelector('.exercise .typed');
+    const target = input || main.querySelector('h2');
+    if (!input) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  function showDrill() {
+    render();
+    focusTask();
+  }
+
+  const unsolved = keys => keys.filter(k => !(state.solved && state.solved[k]));
+
+  // Stopnie trudności idą po kolei, a w każdym stopniu kolejność jest za każdym razem losowa.
+  // Bez «all» po przerwie zostają tylko ćwiczenia jeszcze nierozwiązane.
+  function startDrill(all) {
+    const every = exercisesOf(GRAMMAR[grammarLevel][topic]);
+    const left = unsolved(every);
+    const pool = all || !left.length ? every : left;
+    drill = { index: 0, right: 0, keys: STAGES.flatMap((_, i) => shuffled(pool.filter(k => exercises.get(k).stage === i + 1))) };
+    showDrill();
+  }
+
+  function drillButtons(t) {
+    const keys = exercisesOf(t);
+    const left = unsolved(keys).length;
+    const begun = left > 0 && left < keys.length;
+    return [
+      h('button', { type: 'button', class: 'primary', onclick: () => startDrill(false) }, begun ? `Ćwicz dalej (zostało ${left})` : 'Ćwicz ten temat'),
+      begun && h('button', { type: 'button', class: 'secondary', onclick: () => startDrill(true) }, 'Ćwicz od początku')
+    ];
+  }
+
+  function drillView(t) {
+    const { keys } = drill;
+    const back = h('button', { type: 'button', class: 'secondary', onclick: () => openTopic(topic) }, 'Wróć do wyjaśnień');
+    if (drill.index >= keys.length) {
+      const wrong = keys.length - drill.right;
+      const next = GRAMMAR[grammarLevel][topic + 1];
+      return [
+        h('h2', {}, `Ćwiczenia: ${t.title}`),
+        h('p', { class: 'lead' }, `Dobre odpowiedzi: ${drill.right} z ${keys.length}.`),
+        h('p', { class: 'lead' }, wrong
+          ? 'Ćwiczenia z błędem wrócą jutro w zakładce „Powtórki” i będą wracać codziennie, aż odpowiesz dobrze.'
+          : 'Wszystko dobrze. Możesz przejść do kolejnego tematu.'),
+        h('div', { class: 'actions' },
+          h('button', { type: 'button', class: 'primary', onclick: () => startDrill(true) }, 'Ćwicz jeszcze raz'),
+          back,
+          next && h('button', { type: 'button', class: 'secondary', onclick: () => openTopic(topic + 1) }, `Następny temat: ${next.title}`))
+      ];
+    }
+    const key = keys[drill.index];
+    const { stage } = exercises.get(key);
+    return [
+      h('div', { class: 'actions back' }, back),
+      h('h2', {}, `Ćwiczenia: ${t.title}`),
+      h('p', { class: 'lead' }, `Ćwiczenie ${drill.index + 1} z ${keys.length}. Stopień ${stage} z ${STAGES.length}: ${STAGES[stage - 1]}.`),
+      exerciseCard(exercises.get(key), ok => {
+        saveExercise(key, ok);
+        drill.index++;
+        if (ok) drill.right++;
+      }, showDrill)
+    ];
+  }
+
   function grammarView() {
     const topics = GRAMMAR[grammarLevel];
+    if (topic >= 0 && drill) return drillView(topics[topic]);
     if (topic < 0) {
       return [
         h('h2', {}, 'Gramatyka'),
@@ -589,7 +871,8 @@
         h('ol', { class: 'topics' }, topics.map((t, i) => h('li', {},
           h('button', { type: 'button', onclick: () => openTopic(i) },
             h('span', { class: 'number' }, i + 1),
-            h('span', {}, h('b', {}, t.title), h('small', { lang: 'pt-PT' }, t.hint))))))
+            h('span', {}, h('b', {}, t.title), h('small', { lang: 'pt-PT' }, t.hint),
+              h('small', {}, `Ćwiczenia: ${solvedIn(exercisesOf(t))} z ${exercisesOf(t).length}`))))))
       ];
     }
     const t = topics[topic];
@@ -608,9 +891,12 @@
         h('button', { type: 'button', class: 'secondary', onclick: () => openTopic(-1) }, `Wszystkie tematy ${grammarLevel}`)),
       h('h2', {}, t.title),
       h('p', { class: 'lead' }, `Temat ${topic + 1} z ${topics.length}`),
-      part && h('div', { class: 'actions' },
-        h('button', { type: 'button', class: 'secondary', onclick: () => jump(part) }, 'Przejdź do ujęcia szczegółowego')),
+      h('div', { class: 'actions' },
+        drillButtons(t),
+        part && h('button', { type: 'button', class: 'secondary', onclick: () => jump(part) }, 'Przejdź do ujęcia szczegółowego')),
       article,
+      h('div', { class: 'actions' },
+        drillButtons(t)),
       h('div', { class: 'actions steps' }, step(topic - 1, 'Poprzedni temat'), step(topic + 1, 'Następny temat'))
     ];
   }
@@ -681,6 +967,7 @@
   }
 
   function focusReview() {
+    if (main.querySelector('.exercise')) { focusTask(); return; }
     const target = main.querySelector('.reveal, .answer') || main.querySelector('h2');
     if (target.tagName === 'H2') target.tabIndex = -1;
     target.focus();
@@ -692,14 +979,22 @@
     focusReview();
   }
 
-  function grade(known) {
+  function settle(known) {
     const c = session.queue.shift();
     (c.extra ? savePractice : saveGrade)(c, known);
     session.answered++;
     if (known) session.known++;
     session.revealed = false;
+  }
+
+  function nextCard() {
     render();
     focusReview();
+  }
+
+  function grade(known) {
+    settle(known);
+    nextCard();
   }
 
   function ptSide(w) {
@@ -731,11 +1026,18 @@
 
   function cardView() {
     const c = session.queue[0];
+    if (c.ex) {
+      return [
+        h('h2', {}, 'Powtórki'),
+        h('p', { class: 'lead' }, `Gramatyka, zadanie ${session.answered + 1} z ${session.total}`),
+        exerciseCard(exercises.get(c.ex), settle, nextCard)
+      ];
+    }
     const w = words.get(c.word);
     const toPolish = c.dir === 'pt';
     return [
       h('h2', {}, 'Powtórki'),
-      h('p', { class: 'lead' }, `Fiszka ${session.answered + 1} z ${session.total}`),
+      h('p', { class: 'lead' }, `Fiszka, zadanie ${session.answered + 1} z ${session.total}`),
       h('article', { class: 'flash' },
         h('p', { class: 'task' }, toPolish ? 'Co to znaczy po polsku?' : 'Jak to powiedzieć po portugalsku?'),
         toPolish ? ptSide(w) : plSide(w, true),
@@ -756,13 +1058,13 @@
     const { due, next, total } = reviewPlan();
     if (!total) {
       return [h('h2', {}, 'Powtórki'),
-        h('p', { class: 'lead' }, 'Tu pojawią się fiszki z wylosowanymi słowami. Zacznij od losowania w zakładce „Słówka”.')];
+        h('p', { class: 'lead' }, 'Tu pojawią się fiszki z wylosowanymi słowami i ćwiczenia z gramatyki, w których był błąd. Zacznij od losowania w zakładce „Słówka”.')];
     }
     return [
       h('h2', {}, session ? 'Koniec sesji' : 'Powtórki'),
       session && h('p', { class: 'lead' }, `Zapamiętane: ${session.known} z ${session.total}.`),
       h('p', { class: 'lead' }, due.length
-        ? `Fiszki czekające na powtórkę: ${due.length}.${due.length > SESSION_MAX ? ` W jednej sesji będzie ich ${SESSION_MAX}.` : ''}`
+        ? `Zadania czekające na powtórkę: ${due.length}.${due.length > SESSION_MAX ? ` W jednej sesji będzie ich ${SESSION_MAX}.` : ''}`
         : `Zaplanowane na dziś powtórki są zrobione. Następne: ${longDate(next)}.`),
       !due.length && h('p', { class: 'lead' },
         'Możesz ćwiczyć dalej, ile razy chcesz, także słowa wylosowane dzisiaj. Dobra odpowiedź nie zmienia wtedy terminu powtórki, a „Nie pamiętam” przenosi fiszkę do najczęstszych.'),
@@ -771,6 +1073,7 @@
           !due.length ? 'Ćwicz dalej' : session ? 'Powtarzaj dalej' : 'Zacznij powtórki')),
       h('p', { class: 'lead rules' },
         `Nowe słowo wraca następnego dnia, a potem po ${INTERVALS.slice(1, -1).join(', ')} i ${INTERVALS[INTERVALS.length - 1]} dniach. Jeśli go nie pamiętasz, trafia do puli najczęstszych powtórek: wraca codziennie, na początku kolejki, aż je sobie przypomnisz. Każde słowo ćwiczysz w obu kierunkach, ale nie w tej samej sesji, żeby jedna strona nie podpowiadała drugiej.`),
+      h('p', { class: 'lead' }, 'Ćwiczenia z gramatyki, w których był błąd, wracają tu według tych samych zasad.'),
       h('p', { class: 'lead keys' }, 'Fiszkę możesz ocenić klawiszami: 1 to „Nie pamiętam”, 2 to „Pamiętam”.')
     ];
   }
@@ -781,14 +1084,87 @@
     if (e.key === '1' || e.key === '2') { e.preventDefault(); grade(e.key === '2'); }
   });
 
+  // ---------- Statystyki ----------
+  const MASTERED = 3; // numer odstępu osiągany po dobrej odpowiedzi co najmniej tydzień po poprzedniej
+
+  function studyDays() {
+    const days = new Set([...state.draws.map(d => d.date), ...Object.keys(state.days || {})]);
+    // Powtórki sprzed wprowadzenia statystyk zostawiły tylko dzień ostatniej oceny.
+    for (const c of Object.values(state.cards)) if (c && DAY.test(c.last)) days.add(c.last);
+    return days;
+  }
+
+  // Dzisiejszy dzień bez nauki nie przerywa jeszcze serii.
+  function streak(days) {
+    let day = dateKey();
+    if (!days.has(day)) day = addDays(day, -1);
+    let n = 0;
+    while (days.has(day)) { n++; day = addDays(day, -1); }
+    return n;
+  }
+
+  function wordStats() {
+    return [...firstDraws()].map(([w, date]) => {
+      const pair = ['pt', 'pl'].map(dir => ({ ...card(w, dir, date), miss: (state.cards[`${dir}:${w}`] || {}).miss || 0 }));
+      return {
+        w: words.get(w),
+        mastered: pair.every(c => c.step >= MASTERED),
+        // Pomyłki sprzed wprowadzenia licznika widać tylko po ostatniej ocenie.
+        miss: pair.reduce((n, c) => n + (c.miss || (failed(c) ? 1 : 0)), 0)
+      };
+    });
+  }
+
+  function statsView() {
+    const days = studyDays();
+    const stats = wordStats();
+    const mastered = stats.filter(s => s.mastered).length;
+    const hardest = stats.filter(s => s.miss).sort((a, b) => b.miss - a.miss).slice(0, 10);
+    const allExercises = [...exercises.keys()];
+    const figure = (label, value) => h('div', {}, h('dt', {}, label), h('dd', {}, value));
+    if (!days.size) {
+      return [h('h2', {}, 'Statystyki'),
+        h('p', { class: 'lead' }, 'Tu zobaczysz swoje postępy. Zacznij od losowania w zakładce „Słówka” albo od ćwiczeń w zakładce „Gramatyka”.')];
+    }
+    return [
+      h('h2', {}, 'Statystyki'),
+      h('dl', { class: 'figures' },
+        figure('Dni nauki z rzędu', streak(days)),
+        figure('Wszystkie dni nauki', days.size),
+        figure('Poznane słowa', stats.length),
+        figure('Opanowane słowa', mastered),
+        figure('Rozwiązane ćwiczenia', `${solvedIn(allExercises)} z ${allExercises.length}`),
+        figure('Ćwiczenia w powtórkach', exerciseCards().length)),
+      h('section', { class: 'stats' },
+        h('p', { class: 'lead' }, 'Opanowane słowo to takie, które pamiętasz w obu kierunkach także po tygodniu przerwy. Dzień nauki to dzień z losowaniem, powtórką lub ćwiczeniem.'),
+        h('h3', {}, 'Słowa według poziomów'),
+        h('div', { class: 'table' }, h('table', {},
+          h('thead', {}, h('tr', {}, ['Poziom', 'Poznane', 'Opanowane', 'W bazie'].map(c => h('th', { scope: 'col' }, c)))),
+          h('tbody', {}, Object.keys(LEVELS).map(level => {
+            const own = stats.filter(s => s.w.level === level);
+            return h('tr', {}, h('th', { scope: 'row' }, level),
+              [own.length, own.filter(s => s.mastered).length, pools[level].length].map(n => h('td', {}, n)));
+          })))),
+        h('h3', {}, 'Najtrudniejsze słowa'),
+        hardest.length
+          ? h('ul', { class: 'examples' }, hardest.map(({ w, miss }) => h('li', {},
+            h('div', {},
+              h('p', {}, h('b', { lang: 'pt-PT' }, w.word), ': ', w.senses.map(s => s.pl).join('; ')),
+              h('p', { class: 'pl' }, `Pomyłki: ${miss}`)),
+            sayButton(w.word))))
+          : h('p', { class: 'lead' }, 'Na razie żadne. Pojawią się tu słowa, przy których wybierzesz „Nie pamiętam”.'))
+    ];
+  }
+
   // ---------- Strona powitalna ----------
   const GREETING = 'Olá! Vamos aprender português?';
   const TABS = [
-    ['today', 'Słówka', 'cinco por dia', 'Pięć kafelków, pięć nowych słów. Wybierz poziom, odsłoń je i posłuchaj, jak brzmią w prawdziwych zdaniach.'],
-    ['review', 'Powtórki', 'outra vez!', 'Tu słowa zostają w głowie. Znane wracają coraz rzadziej, a oporne codziennie, aż się poddadzą.'],
-    ['grammar', 'Gramatyka', 'sou ou estou?', 'Od pierwszego „jestem” po czas przeszły. Przeczytaj krótkie wyjaśnienie albo zejdź głębiej, aż po wyjątki i historię języka.'],
+    ['today', 'Słówka', 'cinco por dia', 'Pięć kafelków, pięć nowych słów. Wybierz poziom i temat, odsłoń je i posłuchaj, jak brzmią w prawdziwych zdaniach.'],
+    ['review', 'Powtórki', 'outra vez!', 'Tu słowa i gramatyka zostają w głowie. Znane wracają coraz rzadziej, a oporne codziennie, aż się poddadzą.'],
+    ['grammar', 'Gramatyka', 'sou ou estou?', 'Od pierwszego „jestem” po czas przeszły. Przeczytaj wyjaśnienie, zejdź głębiej, jeśli chcesz, i od razu sprawdź się w ćwiczeniach.'],
     ['phonetics', 'Fonetyka', 'pão, não, coração', 'Szumiące „s”, znikające „e” i nosowe „ão”. Poznaj każdy dźwięk, posłuchaj go i powtórz na głos.'],
-    ['history', 'Historia', 'até agora', 'Zobacz, ile już za Tobą. Znajdź dowolne poznane słowo i zabierz postępy na inne urządzenie.']
+    ['history', 'Historia', 'até agora', 'Zobacz, ile już za Tobą. Znajdź dowolne poznane słowo i zabierz postępy na inne urządzenie.'],
+    ['stats', 'Statystyki', 'passo a passo', 'Dni z rzędu, opanowane słowa i te, które wciąż się wymykają. Krok po kroku widać, jak daleko zaszedłeś.']
   ];
 
   function homeView() {
@@ -812,7 +1188,7 @@
   }
 
   function goTo(next) {
-    if (view === 'grammar') topic = -1; // ponowne kliknięcie zakładki wraca do listy
+    if (view === 'grammar') { topic = -1; drill = null; } // ponowne kliknięcie zakładki wraca do listy
     view = next;
     choosing = false;
     if (session && !session.queue.length) session = null; // przerwaną sesję można dokończyć
@@ -830,6 +1206,7 @@
     const content = view === 'home' ? homeView()
       : view === 'history' ? historyView()
       : view === 'review' ? reviewView()
+      : view === 'stats' ? statsView()
       : view === 'grammar' ? grammarView()
       : view === 'phonetics' ? phoneticsView()
       : today && !choosing ? wordsView(today) : drawView();
