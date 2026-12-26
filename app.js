@@ -31,13 +31,18 @@
   const themes = {}; // poziom -> nazwy tematów; wiersz „@ Nazwa” zaczyna temat
   for (const level of Object.keys(LEVELS)) {
     pools[level] = [];
-    themes[level] = ['Podstawy'];
+    let theme = 'Podstawy';
+    themes[level] = [theme];
     for (const line of window.WORDS_RAW[level].trim().split('\n')) {
       if (!line.trim()) continue;
-      if (line.startsWith('@ ')) { themes[level].push(line.slice(2).trim()); continue; }
+      if (line.startsWith('@ ')) {
+        theme = line.slice(2).trim(); // ten sam temat może być w kilku plikach
+        if (!themes[level].includes(theme)) themes[level].push(theme);
+        continue;
+      }
       const [word, pos, ipa, senses, definition] = line.trim().split(' | ');
       words.set(word, {
-        word, pos, ipa, definition, level, theme: themes[level][themes[level].length - 1],
+        word, pos, ipa, definition, level, theme,
         senses: senses.split(' # ').map(s => {
           const [pl, ...parts] = s.split(' = ');
           const examples = [];
@@ -134,7 +139,7 @@
     return values.filter(v => v === min).length;
   }
 
-  const todaysDraw = () => state.draws.find(d => d.date === dateKey());
+  const todaysDraw = () => state.draws.find(d => d.date === dateKey() && d.words.some(w => words.has(w)));
 
   // ---------- Powtórki ----------
   // Każde wylosowane słowo ma dwie fiszki: 'pt' (z portugalskiego na polski) i 'pl' (odwrotnie).
@@ -153,7 +158,7 @@
     if (c && Number.isInteger(c.step) && INTERVALS[c.step] && DAY.test(c.due) && DAY.test(c.last)) {
       return { word, dir, step: c.step, due: c.due, last: c.last };
     }
-    return { word, dir, step: 0, due: addDays(firstDrawn, INTERVALS[0]), last: '' };
+    return { word, dir, step: 0, due: firstDrawn, last: '' };
   }
 
   // Słowo -> dzień pierwszego losowania.
@@ -201,7 +206,9 @@
       const when = c.due <= today ? addDays(today, 1) : c.due;
       if (!next || when < next) next = when;
     });
-    due.sort((a, b) => failed(b) - failed(a) || (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
+    // Słowa jeszcze niepowtarzane wyprzedzają starsze, żeby zmieściły się w pierwszej sesji.
+    const fresh = c => c.last === '';
+    due.sort((a, b) => failed(b) - failed(a) || fresh(b) - fresh(a) || (a.due < b.due ? -1 : a.due > b.due ? 1 : 0));
     return { due, next, total: first.size };
   }
 
@@ -375,6 +382,7 @@
       const theme = themes[level].length > 1 ? main.querySelector('.pick select').value : '';
       state.draws.push({ date: dateKey(), level, words: pickWords(level, theme) });
       state.level = level;
+      session = null; // zaczęta sesja nie zna nowych słów
       save();
     }
     choosing = false;
@@ -580,7 +588,7 @@
       results.replaceChildren(...(groups.length ? groups : [h('p', { class: 'lead' }, 'Nie ma takiego słowa w historii.')]));
     };
     show('');
-    const known = new Set(state.draws.flatMap(d => d.words)).size;
+    const known = new Set(state.draws.flatMap(d => d.words).filter(w => words.has(w))).size;
     return [
       h('h2', {}, 'Historia'),
       h('p', { class: 'lead' }, `Liczba poznanych słów: ${known}`),
@@ -1055,7 +1063,7 @@
         h('button', { type: 'button', class: 'primary', onclick: startSession },
           !due.length ? 'Ćwicz dalej' : session ? 'Powtarzaj dalej' : 'Zacznij powtórki')),
       h('p', { class: 'lead rules' },
-        `Nowe słowo wraca następnego dnia, a potem po ${INTERVALS.slice(1, -1).join(', ')} i ${INTERVALS[INTERVALS.length - 1]} dniach. Jeśli go nie pamiętasz, trafia do puli najczęstszych powtórek: wraca codziennie, na początku kolejki, aż je sobie przypomnisz. Każde słowo ćwiczysz w obu kierunkach, ale nie w tej samej sesji, żeby jedna strona nie podpowiadała drugiej.`),
+        `Nowe słowo trafia tu od razu po losowaniu, a potem wraca po ${INTERVALS.slice(1, -1).join(', ')} i ${INTERVALS[INTERVALS.length - 1]} dniach. Jeśli go nie pamiętasz, trafia do puli najczęstszych powtórek: wraca codziennie, na początku kolejki, aż je sobie przypomnisz. Każde słowo ćwiczysz w obu kierunkach, ale nie w tej samej sesji, żeby jedna strona nie podpowiadała drugiej.`),
       h('p', { class: 'lead keys' }, 'Fiszkę możesz ocenić klawiszami: 1 to „Nie pamiętam”, 2 to „Pamiętam”.')
     ];
   }

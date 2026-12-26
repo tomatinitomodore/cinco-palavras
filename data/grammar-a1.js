@@ -262,14 +262,35 @@
       ]
     },
     {
-      id: 'liczby-czas', title: 'Liczby, godziny i daty', hint: 'São duas e meia.',
+      id: 'liczebniki', title: 'Liczebniki', hint: 'vinte e três, duzentas casas',
       body: [
-        { h: 'Liczby' },
-        { table: { head: ['', ''], pl: [0], rows: [
+        { h: 'Od 0 do 20' },
+        { table: { head: ['liczby', 'po portugalsku'], rows: [
           ['0–5', 'zero, um / uma, dois / duas, três, quatro, cinco'], ['6–10', 'seis, sete, oito, nove, dez'],
-          ['11–15', 'onze, doze, treze, catorze, quinze'], ['16–19', 'dezasseis, dezassete, dezoito, dezanove'],
-          ['20–50', 'vinte, trinta, quarenta, cinquenta'], ['60–90', 'sessenta, setenta, oitenta, noventa'], ['100, 1000', 'cem, mil']] } },
-        'Dziesiątki i jedności łączy *e*: *vinte e três* (23). „Jeden” i „dwa” mają rodzaj: *dois livros*, *duas casas*.',
+          ['11–15', 'onze, doze, treze, catorze, quinze'], ['16–20', 'dezasseis, dezassete, dezoito, dezanove, vinte']] } },
+        'Liczby od 16 do 19 powstają z *dez* i jedności: *dez + seis = dezasseis*, *dez + oito = dezoito*.',
+        { h: 'Dziesiątki' },
+        { table: { head: ['liczby', 'po portugalsku'], rows: [
+          ['20, 30, 40, 50', 'vinte, trinta, quarenta, cinquenta'], ['60, 70, 80, 90', 'sessenta, setenta, oitenta, noventa']] } },
+        'Dziesiątki i jedności łączy *e*, a całość pisze się osobno: *vinte e três* (23), *oitenta e um* (81).',
+        { h: 'Setki, tysiące, miliony' },
+        { table: { head: ['liczba', 'po portugalsku'], rows: [
+          ['100', 'cem'], ['101, 120', 'cento e um, cento e vinte'], ['200, 300, 400', 'duzentos, trezentos, quatrocentos'], ['500, 600, 700', 'quinhentos, seiscentos, setecentos'], ['800, 900', 'oitocentos, novecentos'],
+          ['1000, 2000', 'mil, dois mil'], ['1 000 000', 'um milhão']] } },
+        'Równo sto to *cem*, a od 101 do 199 *cento e…*. *Mil* się nie odmienia i nie stoi przed nim *um*. Po *milhão* dodajesz *de*: *um milhão de euros*.',
+        { h: 'Rodzaj' },
+        'Rodzaj mają „jeden”, „dwa” i setki od 200. Pozostałe liczby się nie zmieniają.',
+        { ex: [['dois livros, duas casas', 'dwie książki, dwa domy'], ['vinte e uma canetas', 'dwadzieścia jeden długopisów'], ['duzentos euros, duzentas pessoas', 'dwieście euro, dwieście osób']] },
+        'Po każdej liczbie większej niż jeden rzeczownik stoi w liczbie mnogiej, bez polskiej różnicy „dwa domy, pięć domów”: *duas casas, cinco casas*.',
+        { h: 'Pierwszy, drugi, trzeci' },
+        { table: { head: ['1.–5.', '6.–10.'], rows: [['primeiro', 'sexto'], ['segundo', 'sétimo'], ['terceiro', 'oitavo'], ['quarto', 'nono'], ['quinto', 'décimo']] } },
+        'Odmieniają się jak przymiotniki i stoją przed rzeczownikiem: *o primeiro dia*, *a segunda rua*.',
+        { tip: 'Zapamiętaj trzy pary, które łatwo pomylić: *três* (3) i *treze* (13), *seis* (6) i *sessenta* (60), *sete* (7) i *setenta* (70).' }
+      ]
+    },
+    {
+      id: 'liczby-czas', title: 'Godziny, dni i daty', hint: 'São duas e meia.',
+      body: [
         { h: 'Godziny' },
         'Przy pierwszej, południu i północy używasz *é*, przy pozostałych *são*. „O której” to *a* z rodzajnikiem: *à uma*, *às duas*.',
         { ex: [['Que horas são?', 'Która godzina?'], ['É uma hora.', 'Jest pierwsza.'], ['São duas e meia.', 'Jest wpół do trzeciej.'], ['São três e um quarto.', 'Jest kwadrans po trzeciej.'], ['São dez para as cinco.', 'Jest za dziesięć piąta.'], ['O comboio parte às oito.', 'Pociąg odjeżdża o ósmej.']] },

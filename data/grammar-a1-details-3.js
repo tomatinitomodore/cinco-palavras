@@ -118,7 +118,7 @@ Object.assign(window.GRAMMAR_A1_DETAILS, {
     { table: { head: ['bez *se*', 'z *se*'], pl: [0, 1], rows: [['chamar: wołać', 'chamar-se: nazywać się'], ['deitar: kłaść; wyrzucać', 'deitar-se: kłaść się spać'], ['rir: śmiać się', 'rir-se de: śmiać się z kogoś'], ['despedir: zwalniać z pracy', 'despedir-se de: żegnać się z'], ['encontrar: znaleźć', 'encontrar-se com: spotkać się z']] } }
   ],
 
-  'liczby-czas': [
+  'liczebniki': [
     { h: 'Setki i tysiące' },
     { table: { head: ['liczba', 'forma'], rows: [
       ['100', 'cem'], ['101–199', 'cento e um … cento e noventa e nove'], ['200, 300', 'duzentos, trezentos'], ['400, 500', 'quatrocentos, quinhentos'], ['600, 700', 'seiscentos, setecentos'], ['800, 900', 'oitocentos, novecentos'], ['1000, 2000', 'mil, dois mil'], ['1 000 000', 'um milhão']] } },
@@ -135,6 +135,11 @@ Object.assign(window.GRAMMAR_A1_DETAILS, {
     'Przy władcach i stuleciach do dziesięciu czyta się porządkowe, a powyżej główne: *João Primeiro*, *Luís Catorze*, *século vinte e um*.',
     { h: 'Ułamki, zbiorowe, krotność' },
     '*Meio / meia* zgadza się z rzeczownikiem: *meia hora, meio quilo*. Dalej *um terço, um quarto, dois quintos*. Zbiorowe: *um par, uma dezena, uma dúzia, uma centena*. Krotność: *uma vez, duas vezes, o dobro, o triplo*.',
+    { h: 'Liczby w użyciu' },
+    'Rzeczownik po liczbie jest zawsze w liczbie mnogiej, bez polskiej różnicy „dwa domy, pięć domów”: *duas casas, cinco casas, vinte e uma casas*. „Około”: *uns vinte, cerca de vinte, por volta das oito*.'
+  ],
+
+  'liczby-czas': [
     { h: 'Godziny: wszystkie sposoby' },
     { table: { head: ['godzina', 'wersja'], rows: [
       ['4:15', 'quatro e um quarto / quatro e quinze'], ['4:30', 'quatro e meia'], ['4:45', 'um quarto para as cinco / cinco menos um quarto'], ['4:50', 'dez para as cinco / cinco menos dez'], ['12:00', 'meio-dia'], ['12:30', 'meio-dia e meia'], ['0:00', 'meia-noite']] } },
@@ -147,9 +152,7 @@ Object.assign(window.GRAMMAR_A1_DETAILS, {
     '*Janeiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro*. Po reformie pisze się je małą literą. Są bez rodzajnika: *em agosto*.',
     'Pory roku mają rodzajnik: *a primavera, o verão, o outono, o inverno*, więc *na primavera, no verão*.',
     'Data używa liczebników głównych: *vinte e cinco de abril de mil novecentos e setenta e quatro*. Pierwszy dzień to *um* lub *primeiro*: *o primeiro de maio*.',
-    { ex: [['Que dia é hoje?', 'Jaki dziś dzień?'], ['Hoje são quinze de março.', 'Dziś jest piętnasty marca.'], ['Nasci a três de junho.', 'Urodziłem się trzeciego czerwca.'], ['A festa é no dia dez.', 'Impreza jest dziesiątego.']] },
-    { h: 'Liczby w użyciu' },
-    'Rzeczownik po liczbie jest zawsze w liczbie mnogiej, bez polskiej różnicy „dwa domy, pięć domów”: *duas casas, cinco casas, vinte e uma casas*. „Około”: *uns vinte, cerca de vinte, por volta das oito*.'
+    { ex: [['Que dia é hoje?', 'Jaki dziś dzień?'], ['Hoje são quinze de março.', 'Dziś jest piętnasty marca.'], ['Nasci a três de junho.', 'Urodziłem się trzeciego czerwca.'], ['A festa é no dia dez.', 'Impreza jest dziesiątego.']] }
   ],
 
   'drobne-slowa': [

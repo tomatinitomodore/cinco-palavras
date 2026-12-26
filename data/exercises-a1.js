@@ -3029,153 +3029,153 @@ u3 | as minhas amigas encontram-se aos sábados / aos sábados as minhas amigas 
 w | ___ uma hora. | É | São, Está, Há | Jest pierwsza. | Przy pierwszej, południu i północy używasz *é*.
 w | ___ três e meia. | São | É, Estão, Há | Jest wpół do czwartej. | Od drugiej wzwyż *são*. *Três e meia* to trzecia trzydzieści.
 w | O comboio parte ___ oito. | às | a, as, nas | Pociąg odjeżdża o ósmej. | „O” to *a* z rodzajnikiem: *às oito*.
-w | Tenho ___ irmãs. | duas | dois, dos, doas | Mam dwie siostry. | „Dwa” ma rodzaj: *dois / duas*.
 w | São cinco ___ um quarto. | e | mais, para, com | Jest kwadrans po piątej. | „Po” wyraża się przez *e*.
-p | 23: vinte e ___ | três | słownie | dwadzieścia trzy | Dziesiątki i jedności łączy *e*.
 p | Depois de segunda-feira é ___-feira. | terça | wtorek | Po poniedziałku jest wtorek. | Tydzień liczy się od niedzieli, dlatego wtorek jest „trzeci”.
 p | Almoço ___ uma hora. | à | o pierwszej | Jem obiad o pierwszej. | *A + a = à*, bo *uma hora* jest w liczbie pojedynczej.
-p | 16: ___ | dezasseis | słownie | szesnaście | W Portugalii *dezasseis*, w Brazylii *dezesseis*.
 u | são dez para as cinco | Jest za dziesięć piąta. | Najpierw minuty, potem *para as* i godzina.
 u | hoje é dia cinco de maio | Dziś jest piąty maja. | W datach używa się zwykłych liczb, a miesiąc łączy *de*.
-w1 | Tenho ___ gatos. | três | cinco, seis, dois | Mam trzy koty. | 3 to *três*.
-w1 | São ___ euros. | cinco | seis, oito, sete | To będzie pięć euro. | 5 to *cinco*.
-w1 | Hoje é ___. | domingo | segunda-feira, quinta-feira, sexta-feira | Dziś jest niedziela. | *Domingo* to niedziela, bez *feira*.
+w1 | Hoje é ___. | domingo | quinta-feira, sexta-feira, terça-feira | Dziś jest niedziela. | *Domingo* to niedziela, bez *feira*.
 w1 | ___ duas horas. | São | É, Estão, Há | Jest druga. | Od drugiej wzwyż godziny są w liczbie mnogiej, więc *são*.
 w1 | ___ meio-dia. | É | São, Está, Há | Jest południe. | Przy pierwszej, południu i północy używasz *é*.
-w1 | Tenho ___ irmãos. | dois | duas, dos, doas | Mam dwóch braci. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
-w1 | Quero ___ maçãs. | duas | dois, dos, doas | Chcę dwa jabłka. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
 w1 | Janto ___ sete. | às | à, ao, a | Jem kolację o siódmej. | Godziny od drugiej wzwyż: *a + as = às*.
-w1 | Amanhã é ___. | segunda-feira | quarta-feira, sexta-feira, sábado | Jutro jest poniedziałek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
-w1 | Estamos em ___. | maio | julho, fevereiro, dezembro | Jest maj. | *Maio* to maj. W Portugalii miesiące pisze się małą literą.
+w1 | Amanhã é ___. | segunda-feira | sexta-feira, sábado, quinta-feira | Jutro jest poniedziałek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+w1 | Estamos em ___. | maio | fevereiro, julho, outubro | Jest maj. | *Maio* to maj. W Portugalii miesiące pisze się małą literą.
 w1 | ___ meia-noite. | É | São, Está, Há | Jest północ. | Przy pierwszej, południu i północy używasz *é*.
-w1 | Hoje é ___. | quarta-feira | sexta-feira, domingo, sábado | Dziś jest środa. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+w1 | Hoje é ___. | quarta-feira | sexta-feira, quinta-feira, sábado | Dziś jest środa. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
 w1 | Almoço ___ meio-dia. | ao | à, às, no | Jem obiad w południe. | *Meio-dia* jest męskie: *a + o = ao*.
-w1 | Há ___ cadeiras. | sete | onze, três, nove | Jest siedem krzeseł. | 7 to *sete*.
 w1 | ___ onze horas. | São | É, Estão, Há | Jest jedenasta. | Od drugiej wzwyż godziny są w liczbie mnogiej, więc *são*.
-w1 | São ___ euros. | quarenta | oitenta, cinquenta, trinta | To będzie czterdzieści euro. | 40 to *quarenta*.
 w1 | Deito-me ___ meia-noite. | à | às, ao, na | Kładę się o północy. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*.
+w1 | Chego em ___. | abril | fevereiro, junho, outubro | Przyjeżdżam w kwietniu. | *Abril* to kwiecień. W Portugalii miesiące pisze się małą literą.
 w1 | São dez e ___. | meia | meio, metade, trinta e | Jest wpół do jedenastej. | *E meia* to trzydzieści minut po godzinie, a nie przed.
-w1 | O livro custa ___ euros. | doze | treze, catorze, onze | Książka kosztuje dwanaście euro. | 12 to *doze*.
-w1 | Ela tem ___ anos. | quinze | doze, dezanove, dezasseis | Ona ma piętnaście lat. | 15 to *quinze*.
 w1 | São três e um ___. | quarto | quatro, quinto, meia | Jest kwadrans po trzeciej. | Kwadrans to *um quarto*. Nie myl z *quatro* (cztery).
-w1 | Ele tem ___ anos. | vinte | sessenta, dezassete, dezanove | On ma dwadzieścia lat. | 20 to *vinte*.
 w1 | São vinte ___ as nove. | para | por, até, em | Jest za dwadzieścia dziewiąta. | Minuty przed pełną godziną podaje się z *para*.
-w1 | Faço anos em ___. | março | setembro, agosto, outubro | Mam urodziny w marcu. | *Março* to marzec. W Portugalii miesiące pisze się małą literą.
-w1 | O meu pai tem ___ anos. | cinquenta | sessenta, quarenta, trinta | Mój tata ma pięćdziesiąt lat. | 50 to *cinquenta*.
-w1 | A aula é na ___. | quinta-feira | segunda-feira, quarta-feira, domingo | Lekcja jest w czwartek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+w1 | Faço anos em ___. | março | maio, julho, agosto | Mam urodziny w marcu. | *Março* to marzec. W Portugalii miesiące pisze się małą literą.
+w1 | A aula é na ___. | quinta-feira | quarta-feira, segunda-feira, domingo | Lekcja jest w czwartek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
 w1 | O autocarro chega ___ nove e dez. | às | à, ao, a | Autobus przyjeżdża dziesięć po dziewiątej. | Godziny od drugiej wzwyż: *a + as = às*.
-w1 | A festa é no ___ à noite. | sábado | sexta-feira, terça-feira, segunda-feira | Przyjęcie jest w sobotę wieczorem. | *Sábado* to sobota, bez *feira*.
-w1 | O Natal é em ___. | dezembro | abril, agosto, setembro | Boże Narodzenie jest w grudniu. | *Dezembro* to grudzień. W Portugalii miesiące pisze się małą literą.
-w1 | A minha avó tem ___ anos. | setenta | quarenta, cinquenta, mil | Moja babcia ma siedemdziesiąt lat. | 70 to *setenta*.
-w1 | O hotel tem ___ quartos. | cem | mil, setenta, oitenta | Hotel ma sto pokoi. | 100 to *cem*. Od 101 mówi się *cento e…*.
+w1 | A festa é no ___ à noite. | sábado | segunda-feira, domingo, quinta-feira | Przyjęcie jest w sobotę wieczorem. | *Sábado* to sobota, bez *feira*.
+w1 | O Natal é em ___. | dezembro | outubro, março, maio | Boże Narodzenie jest w grudniu. | *Dezembro* to grudzień. W Portugalii miesiące pisze się małą literą.
 w1 | Um dia tem vinte ___ quatro horas. | e | mais, com, para | Doba ma dwadzieścia cztery godziny. | Minuty po godzinie oraz dziesiątki i jedności łączy *e*.
-w1 | As férias começam em ___. | julho | dezembro, agosto, abril | Wakacje zaczynają się w lipcu. | *Julho* to lipiec. W Portugalii miesiące pisze się małą literą.
-w1 | Queria ___ cerveja e dois cafés. | uma | um, umas, uns | Poproszę jedno piwo i dwie kawy. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim.
-w1 | O filme dura ___ minutos. | noventa | mil, cinquenta, sessenta | Film trwa dziewięćdziesiąt minut. | 90 to *noventa*.
-w1 | O mês de abril tem ___ dias. | trinta | quarenta, dezassete, vinte | Kwiecień ma trzydzieści dni. | 30 to *trinta*.
-w1 | Compro ___ garrafas de água. | duas | dois, dos, doas | Kupuję dwie butelki wody. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
-w1 | O museu fecha à ___. | segunda-feira | quarta-feira, domingo, quinta-feira | Muzeum jest w poniedziałki zamknięte. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
-w1 | O concerto é na ___ às nove. | sexta-feira | sábado, domingo, quinta-feira | Koncert jest w piątek o dziewiątej. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
-w1 | A minha filha nasceu em ___. | janeiro | dezembro, agosto, junho | Moja córka urodziła się w styczniu. | *Janeiro* to styczeń. W Portugalii miesiące pisze się małą literą.
-w1 | Uma hora tem ___ minutos. | sessenta | vinte, trinta, oitenta | Godzina ma sześćdziesiąt minut. | 60 to *sessenta*.
-w1 | O bilhete custa ___ euros. | dezoito | catorze, trinta, dezassete | Bilet kosztuje osiemnaście euro. | 18 to *dezoito*.
+w1 | As férias começam em ___. | julho | junho, dezembro, outubro | Wakacje zaczynają się w lipcu. | *Julho* to lipiec. W Portugalii miesiące pisze się małą literą.
+w1 | O filme dura ___ minutos. | noventa | mil, cinquenta, oitenta | Film trwa dziewięćdziesiąt minut. | 90 to *noventa*.
+w1 | O mês de abril tem ___ dias. | trinta | cinquenta, quarenta, sessenta | Kwiecień ma trzydzieści dni. | 30 to *trinta*.
+w1 | O museu fecha à ___. | segunda-feira | domingo, sexta-feira, quinta-feira | Muzeum jest w poniedziałki zamknięte. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+w1 | O concerto é na ___ às nove. | sexta-feira | quinta-feira, quarta-feira, terça-feira | Koncert jest w piątek o dziewiątej. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+w1 | A minha filha nasceu em ___. | janeiro | fevereiro, maio, dezembro | Moja córka urodziła się w styczniu. | *Janeiro* to styczeń. W Portugalii miesiące pisze się małą literą.
+w1 | Uma hora tem ___ minutos. | sessenta | noventa, trinta, quarenta | Godzina ma sześćdziesiąt minut. | 60 to *sessenta*.
 w1 | O comboio parte ___ uma e meia. | à | às, ao, na | Pociąg odjeżdża o wpół do drugiej. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*.
-w1 | A escola começa em ___. | setembro | novembro, agosto, abril | Szkoła zaczyna się we wrześniu. | *Setembro* to wrzesień. W Portugalii miesiące pisze się małą literą.
-w1 | Moro no número ___ desta rua. | dezassete | treze, dezasseis, vinte | Mieszkam pod numerem siedemnastym na tej ulicy. | 17 to *dezassete*.
+w1 | A escola começa em ___. | setembro | abril, agosto, outubro | Szkoła zaczyna się we wrześniu. | *Setembro* to wrzesień. W Portugalii miesiące pisze się małą literą.
 w1 | Hoje é dia oito ___ março. | de | em, no, a | Dziś jest ósmy marca. | Dzień, miesiąc i rok łączy *de*.
-p2 | São ___ euros. | cinco | 5 | To będzie pięć euro. | 5 to *cinco*.
+w1 | O médico só pode na ___. | terça-feira | segunda-feira, quarta-feira, domingo | Lekarz może tylko we wtorek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+w1 | ___ cinco para as quatro. | São | É, Estão, Há | Jest za pięć czwarta. | Od drugiej wzwyż godziny są w liczbie mnogiej, więc *são*.
+w1 | A loja abre ___ dez da manhã. | às | à, ao, a | Sklep otwiera się o dziesiątej rano. | Godziny od drugiej wzwyż: *a + as = às*.
+w1 | Vamos a Portugal em ___. | agosto | novembro, março, julho | Jedziemy do Portugalii w sierpniu. | *Agosto* to sierpień. W Portugalii miesiące pisze się małą literą.
+w1 | O meu aniversário é em ___. | novembro | dezembro, julho, abril | Mam urodziny w listopadzie. | *Novembro* to listopad. W Portugalii miesiące pisze się małą literą.
+w1 | O avião chega ___ sete e um quarto. | às | à, ao, a | Samolot przylatuje kwadrans po siódmej. | Godziny od drugiej wzwyż: *a + as = às*.
+w1 | O exame é no dia ___ de junho. | catorze | dezassete, dez, doze | Egzamin jest czternastego czerwca. | 14 to *catorze*.
+w1 | Em ___ faz muito frio aqui. | fevereiro | agosto, janeiro, junho | W lutym jest tu bardzo zimno. | *Fevereiro* to luty. W Portugalii miesiące pisze się małą literą.
+w1 | A reunião começa ___ meio-dia. | ao | à, às, no | Zebranie zaczyna się w południe. | *Meio-dia* jest męskie: *a + o = ao*.
+w1 | A Ana faz anos em ___. | outubro | março, dezembro, junho | Ana ma urodziny w październiku. | *Outubro* to październik. W Portugalii miesiące pisze się małą literą.
+w1 | O João trabalha até ___ onze da noite. | às | à, ao, a | João pracuje do jedenastej w nocy. | Godziny od drugiej wzwyż: *a + as = às*.
+w1 | Tenho uma consulta na ___ de manhã. | quarta-feira | sábado, domingo, sexta-feira | Mam wizytę u lekarza w środę rano. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+w1 | A viagem dura ___ horas de avião. | onze | quinze, doze, dez | Podróż samolotem trwa jedenaście godzin. | 11 to *onze*.
+w1 | Em ___ há muitas festas em Lisboa. | junho | janeiro, fevereiro, setembro | W czerwcu w Lizbonie jest dużo zabaw. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą.
+w1 | Ela nasceu no dia três ___ abril. | de | em, no, a | Ona urodziła się trzeciego kwietnia. | Dzień, miesiąc i rok łączy *de*.
 p2 | Hoje é ___. | domingo | niedziela | Dziś jest niedziela. | *Domingo* to niedziela, bez *feira*.
 p2 | ___ duas horas. | São | forma ser | Jest druga. | Od drugiej wzwyż godziny są w liczbie mnogiej, więc *são*.
 p2 | ___ meio-dia. | É | forma ser | Jest południe. | Przy pierwszej, południu i północy używasz *é*.
-p2 | Tenho ___ irmãos. | dois | 2, rodzaj męski | Mam dwóch braci. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
-p2 | Quero ___ maçãs. | duas | 2, rodzaj żeński | Chcę dwa jabłka. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
 p2 | Janto ___ sete. | às | o (godzinie) | Jem kolację o siódmej. | Godziny od drugiej wzwyż: *a + as = às*.
 p2 | Amanhã é ___. | segunda-feira | poniedziałek | Jutro jest poniedziałek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
 p2 | Estamos em ___. | maio | maj | Jest maj. | *Maio* to maj. W Portugalii miesiące pisze się małą literą.
 p2 | ___ meia-noite. | É | forma ser | Jest północ. | Przy pierwszej, południu i północy używasz *é*.
 p2 | Hoje é ___. | quarta-feira | środa | Dziś jest środa. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
 p2 | Almoço ___ meio-dia. | ao | o (południu) | Jem obiad w południe. | *Meio-dia* jest męskie: *a + o = ao*.
-p2 | Há ___ cadeiras. | sete | 7 | Jest siedem krzeseł. | 7 to *sete*.
 p2 | ___ onze horas. | São | forma ser | Jest jedenasta. | Od drugiej wzwyż godziny są w liczbie mnogiej, więc *são*.
-p2 | São ___ euros. | quarenta | 40 | To będzie czterdzieści euro. | 40 to *quarenta*.
 p2 | Deito-me ___ meia-noite. | à | o (pierwszej, północy) | Kładę się o północy. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*.
+p2 | Chego em ___. | abril | kwiecień | Przyjeżdżam w kwietniu. | *Abril* to kwiecień. W Portugalii miesiące pisze się małą literą.
 p2 | São dez e ___. | meia | wpół, trzydzieści minut | Jest wpół do jedenastej. | *E meia* to trzydzieści minut po godzinie, a nie przed.
-p2 | O livro custa ___ euros. | doze | 12 | Książka kosztuje dwanaście euro. | 12 to *doze*.
-p2 | Ela tem ___ anos. | quinze | 15 | Ona ma piętnaście lat. | 15 to *quinze*.
 p2 | São três e um ___. | quarto | kwadrans | Jest kwadrans po trzeciej. | Kwadrans to *um quarto*. Nie myl z *quatro* (cztery).
-p2 | Ele tem ___ anos. | vinte | 20 | On ma dwadzieścia lat. | 20 to *vinte*.
-p2 | ___ cinco para as quatro. | São | forma ser | Jest za pięć czwarta. | Od drugiej wzwyż godziny są w liczbie mnogiej, więc *são*.
-p2 | A loja abre ___ dez da manhã. | às | o (godzinie) | Sklep otwiera się o dziesiątej rano. | Godziny od drugiej wzwyż: *a + as = às*.
-p2 | O jantar custa ___ e cinco euros. | trinta | 30 | Kolacja kosztuje trzydzieści pięć euro. | 30 to *trinta*.
-p2 | Vamos a Portugal em ___. | agosto | sierpień | Jedziemy do Portugalii w sierpniu. | *Agosto* to sierpień. W Portugalii miesiące pisze się małą literą.
-p2 | O meu aniversário é em ___. | novembro | listopad | Mam urodziny w listopadzie. | *Novembro* to listopad. W Portugalii miesiące pisze się małą literą.
-p2 | A minha tia tem ___ e um anos. | oitenta | 80 | Moja ciocia ma osiemdziesiąt jeden lat. | 80 to *oitenta*.
-p2 | Há ___ alunos na sala. | treze | 13 | W klasie jest trzynastu uczniów. | 13 to *treze*.
-p2 | O avião chega ___ sete e um quarto. | às | o (godzinie) | Samolot przylatuje kwadrans po siódmej. | Godziny od drugiej wzwyż: *a + as = às*.
-p2 | O exame é no dia ___ de junho. | catorze | 14 | Egzamin jest czternastego czerwca. | 14 to *catorze*.
-p2 | Em ___ faz muito frio aqui. | fevereiro | luty | W lutym jest tu bardzo zimno. | *Fevereiro* to luty. W Portugalii miesiące pisze się małą literą.
-p2 | O apartamento tem ___ casas de banho. | duas | 2, rodzaj żeński | Mieszkanie ma dwie łazienki. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
-p2 | A reunião começa ___ meio-dia. | ao | o (południu) | Zebranie zaczyna się w południe. | *Meio-dia* jest męskie: *a + o = ao*.
-p2 | Este carro custa dez ___ euros. | mil | 1000 | Ten samochód kosztuje dziesięć tysięcy euro. | 1000 to *mil*.
-p2 | A Ana faz anos em ___. | outubro | październik | Ana ma urodziny w październiku. | *Outubro* to październik. W Portugalii miesiące pisze się małą literą.
-p2 | O João trabalha até ___ onze da noite. | às | o (godzinie) | João pracuje do jedenastej w nocy. | Godziny od drugiej wzwyż: *a + as = às*.
-p2 | Tenho uma consulta na ___ de manhã. | quarta-feira | środa | Mam wizytę u lekarza w środę rano. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
-p2 | A viagem dura ___ horas de avião. | onze | 11 | Podróż samolotem trwa jedenaście godzin. | 11 to *onze*.
-p2 | Compro ___ ovos e um pão. | dez | 10 | Kupuję dziesięć jajek i chleb. | 10 to *dez*.
-p2 | Em ___ há muitas festas em Lisboa. | junho | czerwiec | W czerwcu w Lizbonie jest dużo zabaw. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą.
-p2 | Ela nasceu no dia três ___ abril. | de | łącznik w dacie | Ona urodziła się trzeciego kwietnia. | Dzień, miesiąc i rok łączy *de*.
-p2 | No ___ almoçamos com os avós. | domingo | niedziela | W niedzielę jemy obiad z dziadkami. | *Domingo* to niedziela, bez *feira*.
-p2 | Há ___ pessoas na sala. | dezasseis | 16 | W pokoju jest szesnaście osób. | 16 to *dezasseis*.
-p2 | Nós acordamos ___ seis e meia. | às | o (godzinie) | Budzimy się o wpół do siódmej. | Godziny od drugiej wzwyż: *a + as = às*.
-p2 | Trabalho ___ horas por dia. | oito | 8 | Pracuję osiem godzin dziennie. | 8 to *oito*.
-u3 | são vinte para as nove | Jest za dwadzieścia dziewiąta. | Minuty przed pełną godziną podaje się z *para*. | por
-u3 | faço anos em março / em março faço anos | Mam urodziny w marcu. | *Março* to marzec. W Portugalii miesiące pisze się małą literą. | setembro
-u3 | o meu pai tem cinquenta anos | Mój tata ma pięćdziesiąt lat. | 50 to *cinquenta*. | sessenta
-u3 | a aula é na quinta-feira / na quinta-feira a aula é | Lekcja jest w czwartek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | segunda-feira
-u3 | o autocarro chega às nove e dez / às nove e dez o autocarro chega | Autobus przyjeżdża dziesięć po dziewiątej. | Godziny od drugiej wzwyż: *a + as = às*. | à
-u3 | a festa é no sábado à noite / à noite a festa é no sábado / no sábado à noite a festa é | Przyjęcie jest w sobotę wieczorem. | *Sábado* to sobota, bez *feira*. | sexta-feira
-u3 | o Natal é em dezembro / em dezembro o Natal é | Boże Narodzenie jest w grudniu. | *Dezembro* to grudzień. W Portugalii miesiące pisze się małą literą. | abril
-u3 | a minha avó tem setenta anos | Moja babcia ma siedemdziesiąt lat. | 70 to *setenta*. | quarenta
-u3 | o hotel tem cem quartos | Hotel ma sto pokoi. | 100 to *cem*. Od 101 mówi się *cento e…*. | mil
-u3 | um dia tem vinte e quatro horas | Doba ma dwadzieścia cztery godziny. | Minuty po godzinie oraz dziesiątki i jedności łączy *e*. | mais
-u3 | as férias começam em julho / em julho as férias começam | Wakacje zaczynają się w lipcu. | *Julho* to lipiec. W Portugalii miesiące pisze się małą literą. | dezembro
-u3 | queria uma cerveja e dois cafés | Poproszę jedno piwo i dwie kawy. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim. | umas
+p2 | São vinte ___ as nove. | para | „za” przy godzinie | Jest za dwadzieścia dziewiąta. | Minuty przed pełną godziną podaje się z *para*.
+p2 | Faço anos em ___. | março | marzec | Mam urodziny w marcu. | *Março* to marzec. W Portugalii miesiące pisze się małą literą.
+p2 | A aula é na ___. | quinta-feira | czwartek | Lekcja jest w czwartek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+p2 | O autocarro chega ___ nove e dez. | às | o (godzinie) | Autobus przyjeżdża dziesięć po dziewiątej. | Godziny od drugiej wzwyż: *a + as = às*.
+p2 | A festa é no ___ à noite. | sábado | sobota | Przyjęcie jest w sobotę wieczorem. | *Sábado* to sobota, bez *feira*.
+p2 | O Natal é em ___. | dezembro | grudzień | Boże Narodzenie jest w grudniu. | *Dezembro* to grudzień. W Portugalii miesiące pisze się małą literą.
+p2 | Um dia tem vinte ___ quatro horas. | e | spójnik | Doba ma dwadzieścia cztery godziny. | Minuty po godzinie oraz dziesiątki i jedności łączy *e*.
+p2 | As férias começam em ___. | julho | lipiec | Wakacje zaczynają się w lipcu. | *Julho* to lipiec. W Portugalii miesiące pisze się małą literą.
+p2 | São seis e ___. | meia | wpół, trzydzieści minut | Jest wpół do siódmej. | *E meia* to trzydzieści minut po godzinie, a nie przed.
+p2 | A biblioteca fecha ___ cinco da tarde. | às | o (godzinie) | Biblioteka zamyka się o piątej po południu. | Godziny od drugiej wzwyż: *a + as = às*.
+p2 | Na ___ tenho aula de português. | terça-feira | wtorek | We wtorek mam lekcję portugalskiego. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+p2 | O jogo começa ___ nove menos dez. | às | o (godzinie) | Mecz zaczyna się za dziesięć dziewiąta. | Godziny od drugiej wzwyż: *a + as = às*.
+p2 | Vou ao mercado no ___ de manhã. | sábado | sobota | W sobotę rano idę na targ. | *Sábado* to sobota, bez *feira*.
+p2 | O meu primo faz anos em ___. | fevereiro | luty | Mój kuzyn ma urodziny w lutym. | *Fevereiro* to luty. W Portugalii miesiące pisze się małą literą.
+p2 | O autocarro passa ___ meio-dia. | ao | o (południu) | Autobus przejeżdża w południe. | *Meio-dia* jest męskie: *a + o = ao*.
+p2 | Ela sai do trabalho ___ uma. | à | o (pierwszej, północy) | Ona wychodzi z pracy o pierwszej. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*.
+p2 | O curso acaba em ___. | junho | czerwiec | Kurs kończy się w czerwcu. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą.
+p2 | Na ___ janto com a Rita. | quinta-feira | czwartek | W czwartek jem kolację z Ritą. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+p2 | O verão começa em ___ e acaba em setembro. | junho | czerwiec | Lato zaczyna się w czerwcu i kończy we wrześniu. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą.
+p2 | Hoje é dia vinte ___ outubro. | de | łącznik w dacie | Dziś jest dwudziesty października. | Dzień, miesiąc i rok łączy *de*.
+p2 | O filme acaba ___ meia-noite. | à | o (pierwszej, północy) | Film kończy się o północy. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*.
+p2 | Os meus tios chegam na ___. | sexta-feira | piątek | Wujostwo przyjeżdża w piątek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+p2 | A loja fecha ___ meio-dia no sábado. | ao | o (południu) | W sobotę sklep zamyka się w południe. | *Meio-dia* jest męskie: *a + o = ao*.
+p2 | São dez ___ vinte da manhã. | e | spójnik | Jest dziesiąta dwadzieścia rano. | Minuty po godzinie oraz dziesiątki i jedności łączy *e*.
+p2 | Em ___ faz frio em Portugal. | janeiro | styczeń | W styczniu jest w Portugalii zimno. | *Janeiro* to styczeń. W Portugalii miesiące pisze się małą literą.
+p2 | Eu nasci no dia dois ___ maio. | de | łącznik w dacie | Urodziłem się drugiego maja. | Dzień, miesiąc i rok łączy *de*.
+p2 | O comboio chega ___ três e um quarto. | às | o (godzinie) | Pociąg przyjeżdża kwadrans po trzeciej. | Godziny od drugiej wzwyż: *a + as = às*.
+p2 | Em ___ chove muito no Porto. | novembro | listopad | W listopadzie w Porto dużo pada. | *Novembro* to listopad. W Portugalii miesiące pisze się małą literą.
+p2 | O dentista só trabalha à ___. | quarta-feira | środa | Dentysta pracuje tylko w środy. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*.
+p2 | A aula acaba às dez e ___. | meia | wpół, trzydzieści minut | Lekcja kończy się o wpół do jedenastej. | *E meia* to trzydzieści minut po godzinie, a nie przed.
+p2 | Em ___ começa o curso de português. | outubro | październik | W październiku zaczyna się kurs portugalskiego. | *Outubro* to październik. W Portugalii miesiące pisze się małą literą.
+p2 | O museu abre ___ dez aos domingos. | às | o (godzinie) | W niedziele muzeum otwiera się o dziesiątej. | Godziny od drugiej wzwyż: *a + as = às*.
 u3 | o filme dura noventa minutos | Film trwa dziewięćdziesiąt minut. | 90 to *noventa*. | mil
-u3 | o mês de abril tem trinta dias | Kwiecień ma trzydzieści dni. | 30 to *trinta*. | quarenta
-u3 | compro duas garrafas de água | Kupuję dwie butelki wody. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim. | dois
-u3 | o museu fecha à segunda-feira / à segunda-feira o museu fecha | Muzeum jest w poniedziałki zamknięte. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | quarta-feira
-u3 | o concerto é na sexta-feira às nove / na sexta-feira às nove o concerto é / às nove o concerto é na sexta-feira | Koncert jest w piątek o dziewiątej. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | sábado
-u3 | a minha filha nasceu em janeiro / em janeiro a minha filha nasceu | Moja córka urodziła się w styczniu. | *Janeiro* to styczeń. W Portugalii miesiące pisze się małą literą. | dezembro
-u3 | uma hora tem sessenta minutos | Godzina ma sześćdziesiąt minut. | 60 to *sessenta*. | vinte
-u3 | o bilhete custa dezoito euros | Bilet kosztuje osiemnaście euro. | 18 to *dezoito*. | catorze
+u3 | o mês de abril tem trinta dias | Kwiecień ma trzydzieści dni. | 30 to *trinta*. | cinquenta
+u3 | o museu fecha à segunda-feira / à segunda-feira o museu fecha | Muzeum jest w poniedziałki zamknięte. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | domingo
+u3 | o concerto é na sexta-feira às nove / na sexta-feira às nove o concerto é / às nove o concerto é na sexta-feira | Koncert jest w piątek o dziewiątej. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | quinta-feira
+u3 | a minha filha nasceu em janeiro / em janeiro a minha filha nasceu | Moja córka urodziła się w styczniu. | *Janeiro* to styczeń. W Portugalii miesiące pisze się małą literą. | fevereiro
+u3 | uma hora tem sessenta minutos | Godzina ma sześćdziesiąt minut. | 60 to *sessenta*. | noventa
 u3 | o comboio parte à uma e meia / à uma e meia o comboio parte | Pociąg odjeżdża o wpół do drugiej. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*. | às
-u3 | a escola começa em setembro / em setembro a escola começa | Szkoła zaczyna się we wrześniu. | *Setembro* to wrzesień. W Portugalii miesiące pisze się małą literą. | novembro
-u3 | moro no número dezassete desta rua | Mieszkam pod numerem siedemnastym na tej ulicy. | 17 to *dezassete*. | treze
+u3 | a escola começa em setembro / em setembro a escola começa | Szkoła zaczyna się we wrześniu. | *Setembro* to wrzesień. W Portugalii miesiące pisze się małą literą. | abril
 u3 | hoje é dia oito de março / é dia oito de março hoje | Dziś jest ósmy marca. | Dzień, miesiąc i rok łączy *de*. | em
+u3 | o médico só pode na terça-feira / na terça-feira o médico só pode | Lekarz może tylko we wtorek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | segunda-feira
 u3 | são cinco para as quatro | Jest za pięć czwarta. | Od drugiej wzwyż godziny są w liczbie mnogiej, więc *são*. | estão
 u3 | a loja abre às dez da manhã / às dez da manhã a loja abre | Sklep otwiera się o dziesiątej rano. | Godziny od drugiej wzwyż: *a + as = às*. | à
-u3 | o jantar custa trinta e cinco euros | Kolacja kosztuje trzydzieści pięć euro. | 30 to *trinta*. | setenta
-u3 | vamos a Portugal em agosto / em agosto vamos a Portugal | Jedziemy do Portugalii w sierpniu. | *Agosto* to sierpień. W Portugalii miesiące pisze się małą literą. | fevereiro
-u3 | o meu aniversário é em novembro / em novembro o meu aniversário é | Mam urodziny w listopadzie. | *Novembro* to listopad. W Portugalii miesiące pisze się małą literą. | janeiro
-u3 | a minha tia tem oitenta e um anos | Moja ciocia ma osiemdziesiąt jeden lat. | 80 to *oitenta*. | quarenta
-u3 | há treze alunos na sala / na sala há treze alunos | W klasie jest trzynastu uczniów. | 13 to *treze*. | dezassete
+u3 | vamos a Portugal em agosto / em agosto vamos a Portugal | Jedziemy do Portugalii w sierpniu. | *Agosto* to sierpień. W Portugalii miesiące pisze się małą literą. | novembro
+u3 | o meu aniversário é em novembro / em novembro o meu aniversário é | Mam urodziny w listopadzie. | *Novembro* to listopad. W Portugalii miesiące pisze się małą literą. | dezembro
 u3 | o avião chega às sete e um quarto / às sete e um quarto o avião chega | Samolot przylatuje kwadrans po siódmej. | Godziny od drugiej wzwyż: *a + as = às*. | à
 u3 | o exame é no dia catorze de junho / no dia catorze de junho o exame é | Egzamin jest czternastego czerwca. | 14 to *catorze*. | dezassete
-u3 | em fevereiro faz muito frio aqui / aqui em fevereiro faz muito frio / faz muito frio aqui em fevereiro | W lutym jest tu bardzo zimno. | *Fevereiro* to luty. W Portugalii miesiące pisze się małą literą. | julho
-u3 | o apartamento tem duas casas de banho | Mieszkanie ma dwie łazienki. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim. | dois
+u3 | em fevereiro faz muito frio aqui / aqui em fevereiro faz muito frio / faz muito frio aqui em fevereiro | W lutym jest tu bardzo zimno. | *Fevereiro* to luty. W Portugalii miesiące pisze się małą literą. | agosto
 u3 | a reunião começa ao meio-dia / ao meio-dia a reunião começa | Zebranie zaczyna się w południe. | *Meio-dia* jest męskie: *a + o = ao*. | à
-u3 | este carro custa dez mil euros | Ten samochód kosztuje dziesięć tysięcy euro. | 1000 to *mil*. | cem
-u3 | a Ana faz anos em outubro / em outubro a Ana faz anos | Ana ma urodziny w październiku. | *Outubro* to październik. W Portugalii miesiące pisze się małą literą. | novembro
+u3 | a Ana faz anos em outubro / em outubro a Ana faz anos | Ana ma urodziny w październiku. | *Outubro* to październik. W Portugalii miesiące pisze się małą literą. | março
 u3 | o João trabalha até às onze da noite / às onze da noite o João trabalha até | João pracuje do jedenastej w nocy. | Godziny od drugiej wzwyż: *a + as = às*. | à
-u3 | tenho uma consulta na quarta-feira de manhã / de manhã tenho uma consulta na quarta-feira / na quarta-feira de manhã tenho uma consulta | Mam wizytę u lekarza w środę rano. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | quinta-feira
-u3 | a viagem dura onze horas de avião | Podróż samolotem trwa jedenaście godzin. | 11 to *onze*. | treze
-u3 | compro dez ovos e um pão | Kupuję dziesięć jajek i chleb. | 10 to *dez*. | treze
-u3 | em junho há muitas festas em Lisboa / em Lisboa em junho há muitas festas / há muitas festas em Lisboa em junho | W czerwcu w Lizbonie jest dużo zabaw. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą. | novembro
+u3 | tenho uma consulta na quarta-feira de manhã / de manhã tenho uma consulta na quarta-feira / na quarta-feira de manhã tenho uma consulta | Mam wizytę u lekarza w środę rano. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | sábado
+u3 | a viagem dura onze horas de avião | Podróż samolotem trwa jedenaście godzin. | 11 to *onze*. | quinze
+u3 | em junho há muitas festas em Lisboa / em Lisboa em junho há muitas festas / há muitas festas em Lisboa em junho | W czerwcu w Lizbonie jest dużo zabaw. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą. | janeiro
 u3 | ela nasceu no dia três de abril / no dia três de abril ela nasceu | Ona urodziła się trzeciego kwietnia. | Dzień, miesiąc i rok łączy *de*. | em
-u3 | no domingo almoçamos com os avós / almoçamos com os avós no domingo | W niedzielę jemy obiad z dziadkami. | *Domingo* to niedziela, bez *feira*. | quinta-feira
-u3 | há dezasseis pessoas na sala / na sala há dezasseis pessoas | W pokoju jest szesnaście osób. | 16 to *dezasseis*. | quinze
-u3 | nós acordamos às seis e meia / às seis e meia nós acordamos | Budzimy się o wpół do siódmej. | Godziny od drugiej wzwyż: *a + as = às*. | à
-u3 | trabalho oito horas por dia | Pracuję osiem godzin dziennie. | 8 to *oito*. | cinco
+u3 | são seis e meia | Jest wpół do siódmej. | *E meia* to trzydzieści minut po godzinie, a nie przed. | meio
+u3 | a biblioteca fecha às cinco da tarde / às cinco da tarde a biblioteca fecha | Biblioteka zamyka się o piątej po południu. | Godziny od drugiej wzwyż: *a + as = às*. | à
+u3 | na terça-feira tenho aula de português / tenho aula de português na terça-feira | We wtorek mam lekcję portugalskiego. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | sábado
+u3 | o jogo começa às nove menos dez / às nove menos dez o jogo começa | Mecz zaczyna się za dziesięć dziewiąta. | Godziny od drugiej wzwyż: *a + as = às*. | à
+u3 | vou ao mercado no sábado de manhã / de manhã vou ao mercado no sábado / no sábado de manhã vou ao mercado | W sobotę rano idę na targ. | *Sábado* to sobota, bez *feira*. | quinta-feira
+u3 | o meu primo faz anos em fevereiro / em fevereiro o meu primo faz anos | Mój kuzyn ma urodziny w lutym. | *Fevereiro* to luty. W Portugalii miesiące pisze się małą literą. | dezembro
+u3 | o autocarro passa ao meio-dia / ao meio-dia o autocarro passa | Autobus przejeżdża w południe. | *Meio-dia* jest męskie: *a + o = ao*. | à
+u3 | ela sai do trabalho à uma / à uma ela sai do trabalho | Ona wychodzi z pracy o pierwszej. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*. | às
+u3 | o curso acaba em junho / em junho o curso acaba | Kurs kończy się w czerwcu. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą. | fevereiro
+u3 | na quinta-feira janto com a Rita / janto com a Rita na quinta-feira | W czwartek jem kolację z Ritą. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | segunda-feira
+u3 | o verão começa em junho e acaba em setembro / em junho e acaba em setembro o verão começa / em setembro o verão começa em junho e acaba | Lato zaczyna się w czerwcu i kończy we wrześniu. | *Junho* to czerwiec. W Portugalii miesiące pisze się małą literą. | fevereiro
+u3 | hoje é dia vinte de outubro / é dia vinte de outubro hoje | Dziś jest dwudziesty października. | Dzień, miesiąc i rok łączy *de*. | em
+u3 | o filme acaba à meia-noite / à meia-noite o filme acaba | Film kończy się o północy. | Pierwsza i północ są żeńskie i pojedyncze: *a + a = à*. | às
+u3 | os meus tios chegam na sexta-feira / na sexta-feira os meus tios chegam | Wujostwo przyjeżdża w piątek. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | domingo
+u3 | a loja fecha ao meio-dia no sábado / no sábado a loja fecha ao meio-dia / ao meio-dia no sábado a loja fecha | W sobotę sklep zamyka się w południe. | *Meio-dia* jest męskie: *a + o = ao*. | à
+u3 | são dez e vinte da manhã | Jest dziesiąta dwadzieścia rano. | Minuty po godzinie oraz dziesiątki i jedności łączy *e*. | mais
+u3 | em janeiro faz frio em Portugal / em Portugal em janeiro faz frio / faz frio em Portugal em janeiro | W styczniu jest w Portugalii zimno. | *Janeiro* to styczeń. W Portugalii miesiące pisze się małą literą. | outubro
+u3 | eu nasci no dia dois de maio / no dia dois de maio eu nasci | Urodziłem się drugiego maja. | Dzień, miesiąc i rok łączy *de*. | em
+u3 | o comboio chega às três e um quarto / às três e um quarto o comboio chega | Pociąg przyjeżdża kwadrans po trzeciej. | Godziny od drugiej wzwyż: *a + as = às*. | à
+u3 | em novembro chove muito no Porto / no Porto em novembro chove muito / chove muito no Porto em novembro | W listopadzie w Porto dużo pada. | *Novembro* to listopad. W Portugalii miesiące pisze się małą literą. | junho
+u3 | o dentista só trabalha à quarta-feira / à quarta-feira o dentista só trabalha | Dentysta pracuje tylko w środy. | Dni liczy się od niedzieli, więc poniedziałek jest „drugi”: *segunda-feira*. | domingo
+u3 | a aula acaba às dez e meia / às dez e meia a aula acaba | Lekcja kończy się o wpół do jedenastej. | *E meia* to trzydzieści minut po godzinie, a nie przed. | meio
+u3 | em outubro começa o curso de português / começa o curso de português em outubro | W październiku zaczyna się kurs portugalskiego. | *Outubro* to październik. W Portugalii miesiące pisze się małą literą. | novembro
+u3 | o museu abre às dez aos domingos / aos domingos o museu abre às dez / às dez aos domingos o museu abre | W niedziele muzeum otwiera się o dziesiątej. | Godziny od drugiej wzwyż: *a + as = às*. | à
+w1 | São seis e ___. | meia | meio, metade, trinta e | Jest wpół do siódmej. | *E meia* to trzydzieści minut po godzinie, a nie przed.
+w1 | A biblioteca fecha ___ cinco da tarde. | às | à, ao, a | Biblioteka zamyka się o piątej po południu. | Godziny od drugiej wzwyż: *a + as = às*.
 @ drobne-slowa
 w | Tenho ___ amigos. | muitos | muito, muitas, muita | Mam wielu przyjaciół. | Przed rzeczownikiem *muito* się dopasowuje.
 w | A casa é ___ bonita. | muito | muita, muitas, muitos | Dom jest bardzo ładny. | Przed przymiotnikiem *muito* jest niezmienne.
@@ -3478,4 +3478,155 @@ u3 | o jantar de ontem foi muito caro | Wczorajsza kolacja była bardzo droga. |
 u3 | os meus amigos chegaram de Varsóvia ontem / ontem os meus amigos chegaram de Varsóvia / os meus amigos chegaram ontem de Varsóvia | Moi przyjaciele przyjechali wczoraj z Warszawy. | *Chegar* w czasie przeszłym w formie *eles / elas / vocês* to *chegaram*. | chegou
 u3 | eu fiquei em casa no fim de semana / no fim de semana eu fiquei em casa / eu fiquei no fim de semana em casa / em casa no fim de semana eu fiquei | W weekend zostałem w domu. | *Ficar* w czasie przeszłym w formie *eu* to *fiquei*. | ficaste
 u3 | tu pagaste os bilhetes do museu? | Zapłaciłeś za bilety do muzeum? | *Pagar* w czasie przeszłym w formie *tu* to *pagaste*. | pagou
+@ liczebniki
+w | Tenho ___ irmãs. | duas | dois, dos, doas | Mam dwie siostry. | „Dwa” ma rodzaj: *dois / duas*.
+p | 23: vinte e ___ | três | słownie | dwadzieścia trzy | Dziesiątki i jedności łączy *e*.
+p | 16: ___ | dezasseis | słownie | szesnaście | W Portugalii *dezasseis*, w Brazylii *dezesseis*.
+w1 | Tenho ___ gatos. | três | quatro, cinco, zero | Mam trzy koty. | 3 to *três*.
+w1 | São ___ euros. | cinco | um, dois, seis | To będzie pięć euro. | 5 to *cinco*.
+w1 | Tenho ___ irmãos. | dois | duas, dos, doas | Mam dwóch braci. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
+w1 | Quero ___ maçãs. | duas | dois, dos, doas | Chcę dwa jabłka. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
+w1 | Há ___ cadeiras. | sete | três, dez, onze | Jest siedem krzeseł. | 7 to *sete*.
+w1 | São ___ euros. | quarenta | trinta, dezanove, oitenta | To będzie czterdzieści euro. | 40 to *quarenta*.
+w1 | Estão ___ graus. | zero | um, quatro, dois | Jest zero stopni. | 0 to *zero*.
+w1 | Quero ___ café. | um | uma, uns, umas | Poproszę jedną kawę. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim.
+w1 | Somos ___. | quatro | três, um, seis | Jest nas czworo. | 4 to *quatro*.
+w1 | Vinte ___ um. | e | mais, de, com | Dwadzieścia jeden. | Setki, dziesiątki i jedności łączy *e*.
+w1 | Trinta e ___. | seis | cinco, quatro, nove | Trzydzieści sześć. | 6 to *seis*.
+w1 | Quarenta e ___. | oito | dez, onze, sete | Czterdzieści osiem. | 8 to *oito*.
+w1 | Cinquenta ___ dois. | e | mais, de, com | Pięćdziesiąt dwa. | Setki, dziesiątki i jedności łączy *e*.
+w1 | Sessenta e ___. | nove | sete, oito, cinco | Sześćdziesiąt dziewięć. | 9 to *nove*.
+w1 | ___ e um. | Cento | Cem, Centos, Cento de | Sto jeden. | Od 101 do 199 mówi się *cento e…*.
+w1 | ___ e dez. | Duzentos | Novecentos, Quinhentos, Seiscentos | Dwieście dziesięć. | 200 to *duzentos*. Przy rzeczowniku żeńskim: *duzentas*.
+w1 | Trezentos ___ cinco. | e | mais, de, com | Trzysta pięć. | Setki, dziesiątki i jedności łączy *e*.
+w1 | ___ e vinte. | Quinhentos | Setecentos, Quatrocentos, Novecentos | Pięćset dwadzieścia. | 500 to *quinhentos*. Przy rzeczowniku żeńskim: *quinhentas*.
+w1 | ___ e cem. | Mil | Um mil, Mils, Milhão | Tysiąc sto. | *Mil* się nie odmienia i nie ma przed sobą *um*.
+w1 | A ___ rua. | primeira | primeiro, oitava, décima | Pierwsza ulica. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *primeira*.
+w1 | O ___ andar. | segundo | segunda, décimo, quinto | Drugie piętro. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *segundo*.
+w1 | O ___ dia. | terceiro | terceira, oitavo, sexto | Trzeci dzień. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *terceiro*.
+w1 | O livro custa ___ euros. | doze | catorze, dez, dezasseis | Książka kosztuje dwanaście euro. | 12 to *doze*.
+w1 | Ela tem ___ anos. | quinze | dezanove, dezassete, dezoito | Ona ma piętnaście lat. | 15 to *quinze*.
+w1 | Ele tem ___ anos. | vinte | quarenta, sessenta, dezasseis | On ma dwadzieścia lat. | 20 to *vinte*.
+w1 | O meu pai tem ___ anos. | cinquenta | setenta, oitenta, quarenta | Mój tata ma pięćdziesiąt lat. | 50 to *cinquenta*.
+w1 | A minha avó tem ___ anos. | setenta | sessenta, cem, oitenta | Moja babcia ma siedemdziesiąt lat. | 70 to *setenta*.
+w1 | O hotel tem ___ quartos. | cem | cento, centos, um cem | Hotel ma sto pokoi. | Równo sto to *cem*. *Cento* stoi tylko przed mniejszą liczbą.
+w1 | Queria ___ cerveja e dois cafés. | uma | um, umas, uns | Poproszę jedno piwo i dwie kawy. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim.
+w1 | Compro ___ garrafas de água. | duas | dois, dos, doas | Kupuję dwie butelki wody. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
+w1 | O bilhete custa ___ euros. | dezoito | dezassete, vinte, dezanove | Bilet kosztuje osiemnaście euro. | 18 to *dezoito*. To pisownia używana w Portugalii.
+w1 | Moro no número ___ desta rua. | dezassete | quinze, vinte, dezanove | Mieszkam pod numerem siedemnastym na tej ulicy. | 17 to *dezassete*. To pisownia używana w Portugalii.
+w1 | O meu irmão tem ___ anos. | dezanove | trinta, dezasseis, vinte | Mój brat ma dziewiętnaście lat. | 19 to *dezanove*. To pisownia używana w Portugalii.
+w1 | Eles têm ___ filhos e uma filha. | dois | duas, dos, doas | Oni mają dwóch synów i córkę. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
+w1 | O jantar custa ___ e cinco euros. | trinta | quarenta, sessenta, dezanove | Kolacja kosztuje trzydzieści pięć euro. | 30 to *trinta*.
+w1 | A minha tia tem ___ e um anos. | oitenta | quarenta, setenta, sessenta | Moja ciocia ma osiemdziesiąt jeden lat. | 80 to *oitenta*.
+w1 | Há ___ alunos na sala. | treze | doze, dezasseis, catorze | W klasie jest trzynastu uczniów. | 13 to *treze*.
+w1 | O apartamento tem ___ casas de banho. | duas | dois, dos, doas | Mieszkanie ma dwie łazienki. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
+w1 | Este carro custa dez ___ euros. | mil | um mil, mils, milhão | Ten samochód kosztuje dziesięć tysięcy euro. | *Mil* się nie odmienia i nie ma przed sobą *um*.
+w1 | Compro ___ ovos e um pão. | dez | doze, seis, oito | Kupuję dziesięć jajek i chleb. | 10 to *dez*.
+w1 | Há ___ pessoas na sala. | dezasseis | quinze, dezanove, dezoito | W pokoju jest szesnaście osób. | 16 to *dezasseis*. To pisownia używana w Portugalii.
+w1 | O avô tem ___ anos. | noventa | cem, cinquenta, sessenta | Dziadek ma dziewięćdziesiąt lat. | 90 to *noventa*.
+w1 | A mala custa ___ euros. | sessenta | vinte, setenta, quarenta | Walizka kosztuje sześćdziesiąt euro. | 60 to *sessenta*.
+w1 | Tenho vinte e ___ canetas. | uma | um, umas, uns | Mam dwadzieścia jeden długopisów. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim.
+w1 | O livro tem ___ páginas. | duzentas | duzentos, trezentas, quinhentas | Książka ma dwieście stron. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *duzentas*.
+w1 | A renda custa ___ euros. | seiscentos | quinhentos, duzentos, oitocentos | Czynsz wynosi sześćset euro. | 600 to *seiscentos*. Przy rzeczowniku żeńskim: *seiscentas*.
+p2 | Tenho ___ gatos. | três | 3 | Mam trzy koty. | 3 to *três*.
+p2 | São ___ euros. | cinco | 5 | To będzie pięć euro. | 5 to *cinco*.
+p2 | Tenho ___ irmãos. | dois | 2, rodzaj męski | Mam dwóch braci. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
+p2 | Quero ___ maçãs. | duas | 2, rodzaj żeński | Chcę dwa jabłka. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim.
+p2 | Há ___ cadeiras. | sete | 7 | Jest siedem krzeseł. | 7 to *sete*.
+p2 | São ___ euros. | quarenta | 40 | To będzie czterdzieści euro. | 40 to *quarenta*.
+p2 | Estão ___ graus. | zero | 0 | Jest zero stopni. | 0 to *zero*.
+p2 | Quero ___ café. | um | 1, rodzaj męski | Poproszę jedną kawę. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim.
+p2 | Somos ___. | quatro | 4 | Jest nas czworo. | 4 to *quatro*.
+p2 | Vinte ___ um. | e | spójnik | Dwadzieścia jeden. | Setki, dziesiątki i jedności łączy *e*.
+p2 | Trinta e ___. | seis | 6 | Trzydzieści sześć. | 6 to *seis*.
+p2 | Quarenta e ___. | oito | 8 | Czterdzieści osiem. | 8 to *oito*.
+p2 | Cinquenta ___ dois. | e | spójnik | Pięćdziesiąt dwa. | Setki, dziesiątki i jedności łączy *e*.
+p2 | Sessenta e ___. | nove | 9 | Sześćdziesiąt dziewięć. | 9 to *nove*.
+p2 | ___ e um. | Cento | 100 w większej liczbie | Sto jeden. | Od 101 do 199 mówi się *cento e…*.
+p2 | ___ e dez. | Duzentos | 200 | Dwieście dziesięć. | 200 to *duzentos*. Przy rzeczowniku żeńskim: *duzentas*.
+p2 | Trezentos ___ cinco. | e | spójnik | Trzysta pięć. | Setki, dziesiątki i jedności łączy *e*.
+p2 | ___ e vinte. | Quinhentos | 500 | Pięćset dwadzieścia. | 500 to *quinhentos*. Przy rzeczowniku żeńskim: *quinhentas*.
+p2 | ___ e cem. | Mil | 1000 | Tysiąc sto. | *Mil* się nie odmienia i nie ma przed sobą *um*.
+p2 | A ___ rua. | primeira | 1.ª | Pierwsza ulica. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *primeira*.
+p2 | O ___ andar. | segundo | 2.º | Drugie piętro. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *segundo*.
+p2 | O ___ dia. | terceiro | 3.º | Trzeci dzień. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *terceiro*.
+p2 | Um quilo tem ___ gramas. | mil | 1000 | Kilogram ma tysiąc gramów. | *Mil* się nie odmienia i nie ma przed sobą *um*.
+p2 | A cidade tem um ___ de pessoas. | milhão | 1 000 000 | Miasto ma milion mieszkańców. | Jeden milion to *um milhão*.
+p2 | O país tem dez ___ de pessoas. | milhões | miliony | Kraj ma dziesięć milionów ludzi. | Od dwóch w górę *milhão* zmienia się w *milhões*.
+p2 | A casa custa um milhão ___ euros. | de | po słowie „milion” | Dom kosztuje milion euro. | *Milhão* jest rzeczownikiem i łączy się przez *de*.
+p2 | O bilhete de avião custa ___ euros. | cem | 100 | Bilet lotniczy kosztuje sto euro. | Równo sto to *cem*. *Cento* stoi tylko przed mniejszą liczbą.
+p2 | Este é o meu ___ filho. | segundo | 2.º | To jest moje drugie dziecko. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *segundo*.
+p2 | A farmácia fica na ___ rua. | terceira | 3.ª | Apteka jest na trzeciej ulicy. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *terceira*.
+p2 | O elevador vai até ao ___ andar. | décimo | 10.º | Winda jedzie do dziesiątego piętra. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *décimo*.
+p2 | Hoje é a nossa ___ aula. | quinta | 5.ª | Dziś jest nasza piąta lekcja. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *quinta*.
+p2 | O escritório fica no ___ andar. | sexto | 6.º | Biuro jest na szóstym piętrze. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *sexto*.
+p2 | Ela é a ___ filha do Rui. | segunda | 2.ª | Ona jest drugą córką Ruiego. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *segunda*.
+p2 | A biblioteca tem ___ livros. | novecentos | 900 | Biblioteka ma dziewięćset książek. | 900 to *novecentos*. Przy rzeczowniku żeńskim: *novecentas*.
+p2 | O dicionário tem ___ páginas. | setecentas | 700, rodzaj żeński | Słownik ma siedemset stron. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *setecentas*.
+p2 | Na festa há ___ pessoas. | duzentas | 200, rodzaj żeński | Na przyjęciu jest dwieście osób. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *duzentas*.
+p2 | O sofá custa ___ euros. | setecentos | 700 | Kanapa kosztuje siedemset euro. | 700 to *setecentos*. Przy rzeczowniku żeńskim: *setecentas*.
+p2 | Tenho duzentos ___ trinta euros. | e | spójnik | Mam dwieście trzydzieści euro. | Setki, dziesiątki i jedności łączy *e*.
+p2 | A aldeia tem ___ casas. | trezentas | 300, rodzaj żeński | Wieś ma trzysta domów. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *trezentas*.
+p2 | O ___ dia da semana é sábado. | sétimo | 7.º | Siódmy dzień tygodnia to sobota. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *sétimo*.
+p2 | O teu lugar é na ___ cadeira. | oitava | 8.ª | Twoje miejsce jest na ósmym krześle. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *oitava*.
+p2 | A nossa casa é a ___ da rua. | nona | 9.ª | Nasz dom jest dziewiąty na tej ulicy. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *nona*.
+p2 | Pago ___ euros por mês. | quatrocentos | 400 | Płacę czterysta euro na miesiąc. | 400 to *quatrocentos*. Przy rzeczowniku żeńskim: *quatrocentas*.
+p2 | O carro velho custa dois ___ euros. | mil | 1000 | Stary samochód kosztuje dwa tysiące euro. | *Mil* się nie odmienia i nie ma przed sobą *um*.
+p2 | A minha rua tem ___ e duas casas. | quarenta | 40 | Na mojej ulicy są czterdzieści dwa domy. | 40 to *quarenta*.
+p2 | O teatro tem ___ cadeiras. | oitocentas | 800, rodzaj żeński | Teatr ma osiemset krzeseł. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *oitocentas*.
+u3 | o livro custa doze euros | Książka kosztuje dwanaście euro. | 12 to *doze*. | catorze
+u3 | ela tem quinze anos | Ona ma piętnaście lat. | 15 to *quinze*. | dezanove
+u3 | ele tem vinte anos | On ma dwadzieścia lat. | 20 to *vinte*. | quarenta
+u3 | o meu pai tem cinquenta anos | Mój tata ma pięćdziesiąt lat. | 50 to *cinquenta*. | setenta
+u3 | a minha avó tem setenta anos | Moja babcia ma siedemdziesiąt lat. | 70 to *setenta*. | sessenta
+u3 | o hotel tem cem quartos | Hotel ma sto pokoi. | Równo sto to *cem*. *Cento* stoi tylko przed mniejszą liczbą. | cento
+u3 | queria uma cerveja e dois cafés | Poproszę jedno piwo i dwie kawy. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim. | umas
+u3 | compro duas garrafas de água | Kupuję dwie butelki wody. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim. | dois
+u3 | o bilhete custa dezoito euros | Bilet kosztuje osiemnaście euro. | 18 to *dezoito*. To pisownia używana w Portugalii. | dezassete
+u3 | moro no número dezassete desta rua | Mieszkam pod numerem siedemnastym na tej ulicy. | 17 to *dezassete*. To pisownia używana w Portugalii. | quinze
+u3 | o meu irmão tem dezanove anos | Mój brat ma dziewiętnaście lat. | 19 to *dezanove*. To pisownia używana w Portugalii. | trinta
+u3 | eles têm dois filhos e uma filha | Oni mają dwóch synów i córkę. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim. | duas
+u3 | o jantar custa trinta e cinco euros | Kolacja kosztuje trzydzieści pięć euro. | 30 to *trinta*. | quarenta
+u3 | a minha tia tem oitenta e um anos | Moja ciocia ma osiemdziesiąt jeden lat. | 80 to *oitenta*. | quarenta
+u3 | há treze alunos na sala / na sala há treze alunos | W klasie jest trzynastu uczniów. | 13 to *treze*. | doze
+u3 | o apartamento tem duas casas de banho | Mieszkanie ma dwie łazienki. | „Dwa” ma rodzaj: *dois* przy męskim, *duas* przy żeńskim. | dois
+u3 | este carro custa dez mil euros | Ten samochód kosztuje dziesięć tysięcy euro. | *Mil* się nie odmienia i nie ma przed sobą *um*. | mils
+u3 | compro dez ovos e um pão | Kupuję dziesięć jajek i chleb. | 10 to *dez*. | doze
+u3 | há dezasseis pessoas na sala / na sala há dezasseis pessoas | W pokoju jest szesnaście osób. | 16 to *dezasseis*. To pisownia używana w Portugalii. | quinze
+u3 | o avô tem noventa anos | Dziadek ma dziewięćdziesiąt lat. | 90 to *noventa*. | cem
+u3 | a mala custa sessenta euros | Walizka kosztuje sześćdziesiąt euro. | 60 to *sessenta*. | vinte
+u3 | tenho vinte e uma canetas | Mam dwadzieścia jeden długopisów. | „Jeden” ma rodzaj: *um* przy męskim, *uma* przy żeńskim. | umas
+u3 | o livro tem duzentas páginas | Książka ma dwieście stron. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *duzentas*. | duzentos
+u3 | a renda custa seiscentos euros | Czynsz wynosi sześćset euro. | 600 to *seiscentos*. Przy rzeczowniku żeńskim: *seiscentas*. | quinhentos
+u3 | um quilo tem mil gramas | Kilogram ma tysiąc gramów. | *Mil* się nie odmienia i nie ma przed sobą *um*. | mils
+u3 | a cidade tem um milhão de pessoas | Miasto ma milion mieszkańców. | Jeden milion to *um milhão*. | milhões
+u3 | o país tem dez milhões de pessoas | Kraj ma dziesięć milionów ludzi. | Od dwóch w górę *milhão* zmienia się w *milhões*. | milhão
+u3 | a casa custa um milhão de euros | Dom kosztuje milion euro. | *Milhão* jest rzeczownikiem i łączy się przez *de*. | com
+u3 | o bilhete de avião custa cem euros | Bilet lotniczy kosztuje sto euro. | Równo sto to *cem*. *Cento* stoi tylko przed mniejszą liczbą. | cento
+u3 | este é o meu segundo filho | To jest moje drugie dziecko. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *segundo*. | segunda
+u3 | a farmácia fica na terceira rua / na terceira rua a farmácia fica | Apteka jest na trzeciej ulicy. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *terceira*. | terceiro
+u3 | o elevador vai até ao décimo andar / ao décimo andar o elevador vai até | Winda jedzie do dziesiątego piętra. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *décimo*. | décima
+u3 | hoje é a nossa quinta aula / é a nossa quinta aula hoje | Dziś jest nasza piąta lekcja. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *quinta*. | quinto
+u3 | o escritório fica no sexto andar / no sexto andar o escritório fica | Biuro jest na szóstym piętrze. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *sexto*. | sexta
+u3 | ela é a segunda filha do Rui | Ona jest drugą córką Ruiego. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *segunda*. | segundo
+u3 | a biblioteca tem novecentos livros | Biblioteka ma dziewięćset książek. | 900 to *novecentos*. Przy rzeczowniku żeńskim: *novecentas*. | setecentos
+u3 | o dicionário tem setecentas páginas | Słownik ma siedemset stron. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *setecentas*. | setecentos
+u3 | na festa há duzentas pessoas / há duzentas pessoas na festa | Na przyjęciu jest dwieście osób. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *duzentas*. | duzentos
+u3 | o sofá custa setecentos euros | Kanapa kosztuje siedemset euro. | 700 to *setecentos*. Przy rzeczowniku żeńskim: *setecentas*. | novecentos
+u3 | tenho duzentos e trinta euros | Mam dwieście trzydzieści euro. | Setki, dziesiątki i jedności łączy *e*. | mais
+u3 | a aldeia tem trezentas casas | Wieś ma trzysta domów. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *trezentas*. | trezentos
+u3 | o sétimo dia da semana é sábado | Siódmy dzień tygodnia to sobota. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *sétimo*. | sétima
+u3 | o teu lugar é na oitava cadeira / na oitava cadeira o teu lugar é | Twoje miejsce jest na ósmym krześle. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *oitava*. | oitavo
+u3 | a nossa casa é a nona da rua | Nasz dom jest dziewiąty na tej ulicy. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *nona*. | nono
+u3 | pago quatrocentos euros por mês | Płacę czterysta euro na miesiąc. | 400 to *quatrocentos*. Przy rzeczowniku żeńskim: *quatrocentas*. | quinhentos
+u3 | o carro velho custa dois mil euros | Stary samochód kosztuje dwa tysiące euro. | *Mil* się nie odmienia i nie ma przed sobą *um*. | mils
+u3 | a minha rua tem quarenta e duas casas | Na mojej ulicy są czterdzieści dwa domy. | 40 to *quarenta*. | sessenta
+u3 | o teatro tem oitocentas cadeiras | Teatr ma osiemset krzeseł. | Setki od 200 mają rodzaj. Rzeczownik jest żeński, więc *oitocentas*. | oitocentos
+w1 | Um quilo tem ___ gramas. | mil | um mil, mils, milhão | Kilogram ma tysiąc gramów. | *Mil* się nie odmienia i nie ma przed sobą *um*.
+w1 | A cidade tem um ___ de pessoas. | milhão | milhões, mil, milhar | Miasto ma milion mieszkańców. | Jeden milion to *um milhão*.
+w1 | O país tem dez ___ de pessoas. | milhões | milhão, mil, milhãos | Kraj ma dziesięć milionów ludzi. | Od dwóch w górę *milhão* zmienia się w *milhões*.
+w1 | A casa custa um milhão ___ euros. | de | e, em, com | Dom kosztuje milion euro. | *Milhão* jest rzeczownikiem i łączy się przez *de*.
+w1 | O bilhete de avião custa ___ euros. | cem | cento, centos, um cem | Bilet lotniczy kosztuje sto euro. | Równo sto to *cem*. *Cento* stoi tylko przed mniejszą liczbą.
+w1 | Este é o meu ___ filho. | segundo | segunda, sétimo, quarto | To jest moje drugie dziecko. | Liczebnik porządkowy ma rodzaj rzeczownika: męski, więc *segundo*.
+w1 | A farmácia fica na ___ rua. | terceira | terceiro, oitava, décima | Apteka jest na trzeciej ulicy. | Liczebnik porządkowy ma rodzaj rzeczownika: żeński, więc *terceira*.
 `;
